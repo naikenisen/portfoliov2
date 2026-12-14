@@ -1,0 +1,78 @@
+/* Publications : sélection, puis liste complète dépliable */
+
+.pubs > li {
+  padding-block: 1.1rem;
+}
+
+.pub__title {
+  display: block;
+  font-weight: 650;
+  line-height: 1.4;
+}
+
+.pub__venue {
+  font-size: var(--step--1);
+  color: var(--color-ink-muted);
+}
+
+.pub__me {
+  font-weight: 700;
+  color: var(--color-ink);
+}
+
+.pubs-all {
+  margin-top: 1.5rem;
+}
+
+.pubs-all__toggle {
+  display: inline-block;
+  padding: 0.6rem 1.1rem;
+  border: var(--rule-strong);
+  border-radius: var(--radius-pill);
+  font-size: var(--step--1);
+  font-weight: 650;
+  list-style: none;
+  cursor: pointer;
+}
+
+.pubs-all__toggle::-webkit-details-marker {
+  display: none;
+}
+
+.pubs-all__toggle:hover {
+  background: var(--color-ink);
+  color: var(--color-glass);
+}
+
+.pubs-all[open] .pubs-all__toggle {
+  margin-bottom: 1.5rem;
+}
+
+.pub-group__title {
+  margin: 2rem 0 0.75rem;
+  font-size: var(--step-0);
+  font-variation-settings: "wdth" 108;
+}
+
+.pub-group__list {
+  margin: 0;
+  padding-left: 1.4rem;
+  font-size: 0.95rem;
+  color: var(--color-ink-muted);
+}
+
+.pub-group__list li {
+  max-width: 80ch;
+  padding: 0.35rem 0;
+}
+
+.pub-group__list cite {
+  font-style: normal;
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+.more-links {
+  margin-top: 1.25rem;
+  font-size: var(--step--1);
+}

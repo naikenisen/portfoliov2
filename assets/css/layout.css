@@ -1,0 +1,134 @@
+/* Conteneur, en-tête, sections, pied de page */
+
+.wrap {
+  width: min(100% - 2 * var(--gutter), var(--max-width));
+  margin-inline: auto;
+}
+
+/* En-tête */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: color-mix(in srgb, var(--color-glass) 90%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: var(--rule-soft);
+}
+
+.site-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  min-height: var(--header-height);
+}
+
+.site-header__brand {
+  font-size: 1.05rem;
+  font-weight: 800;
+  font-variation-settings: "wdth" 120;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: 1.6rem;
+  font-size: var(--step--1);
+}
+
+.site-nav__link {
+  text-decoration: none;
+}
+
+.site-nav__link:hover {
+  text-decoration: underline;
+}
+
+/* Sections */
+.section {
+  padding-block: var(--section-space);
+}
+
+.section--flush-top {
+  padding-top: 0;
+}
+
+.section--paper {
+  background: var(--color-paper);
+  border-block: var(--rule-soft);
+}
+
+.section-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1.5rem 4rem;
+  align-items: end;
+  margin-bottom: clamp(2.25rem, 5vw, 3.5rem);
+}
+
+.section-head p {
+  margin: 0;
+  color: var(--color-ink-muted);
+}
+
+.sub-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1rem 4rem;
+  align-items: end;
+  margin: clamp(3.5rem, 7vw, 5.5rem) 0 2rem;
+}
+
+.sub-head h3 {
+  font-size: var(--step-2);
+  font-variation-settings: "wdth" var(--wdth-wide);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.sub-head p {
+  margin: 0;
+  color: var(--color-ink-muted);
+}
+
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(2.5rem, 6vw, 5rem);
+}
+
+.column-title {
+  margin-bottom: 1.25rem;
+  font-size: var(--step-2);
+  font-variation-settings: "wdth" var(--wdth-wide);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+/* Pied de page */
+.site-footer {
+  padding-block: 2rem;
+  font-size: 0.82rem;
+  color: var(--color-ink-muted);
+}
+
+.site-footer__inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+@media (max-width: 960px) {
+  .site-nav__link {
+    display: none;
+  }
+
+  .section-head,
+  .sub-head,
+  .split {
+    grid-template-columns: 1fr;
+  }
+}

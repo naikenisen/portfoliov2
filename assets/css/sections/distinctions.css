@@ -1,0 +1,46 @@
+/* Financements, prix et compétences */
+
+.fund {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 1rem;
+  font-size: 0.975rem;
+  line-height: 1.4;
+}
+
+.fund b {
+  font-weight: 700;
+}
+
+.fund small {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--color-ink-muted);
+}
+
+.fund__amount {
+  white-space: nowrap;
+}
+
+.skill {
+  font-size: 0.975rem;
+}
+
+.skill b {
+  display: block;
+  font-weight: 700;
+}
+
+.skill span {
+  font-size: 0.92rem;
+  color: var(--color-ink-muted);
+}
+
+.tech {
+  margin-top: 1.75rem;
+}
+
+.tech__title {
+  margin-bottom: 0.75rem;
+  font-size: var(--step-0);
+}
