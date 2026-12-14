@@ -6,11 +6,25 @@
   <title>Recherche et publications, Isen Naiken</title>
   <meta name="description" content="Publications et travaux de recherche d'Isen Naiken, doctorant en IA au laboratoire ImViA : IA multimodale fiable, pathologie numérique, vésicules extracellulaires, LLM en santé.">
   <link rel="canonical" href="https://isennaiken.fr/research/">
-  <meta property="og:type" content="website">
   <meta property="og:title" content="Recherche et publications, Isen Naiken">
   <meta property="og:description" content="Une IA fiable pour l'hématologie et l'oncologie.">
-  <meta property="og:image" content="https://isennaiken.fr/assets/img/isen-naiken.jpg">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://isennaiken.fr/research/">
+  <meta property="og:site_name" content="Isen Naiken">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:image" content="https://isennaiken.fr/assets/img/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Isen Naiken, pharmacien et chercheur en intelligence artificielle">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="author" content="Isen Naiken">
+  <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#C23B6B">
+
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,6 +33,63 @@
   <link rel="stylesheet" href="/assets/css/pages/research.css">
   <script src="/assets/js/motion-flag.js"></script>
   <script type="module" src="/assets/js/main.js"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CollectionPage",
+        "url": "https://isennaiken.fr/research/",
+        "name": "Recherche et publications d'Isen Naiken",
+        "isPartOf": {
+          "@id": "https://isennaiken.fr/#website"
+        },
+        "about": {
+          "@id": "https://isennaiken.fr/#person"
+        },
+        "hasPart": [
+          {
+            "@type": "ScholarlyArticle",
+            "headline": "Monitoring pseudoprogression using circulating small extracellular vesicles expressing PD-L1 in a melanoma patient treated with immune checkpoint inhibitors",
+            "datePublished": "2025",
+            "isPartOf": {
+              "@type": "Periodical",
+              "name": "The Journal of Extracellular Biology"
+            },
+            "sameAs": "https://doi.org/10.1002/jex2.70066",
+            "author": {
+              "@id": "https://isennaiken.fr/#person"
+            }
+          },
+          {
+            "@type": "ScholarlyArticle",
+            "headline": "Small extracellular vesicles as biomarkers in sarcoma follow-up: protocol for a prospective, multicentric pilot study",
+            "datePublished": "2025",
+            "isPartOf": {
+              "@type": "Periodical",
+              "name": "JMIR Research Protocols"
+            },
+            "author": {
+              "@id": "https://isennaiken.fr/#person"
+            }
+          },
+          {
+            "@type": "ScholarlyArticle",
+            "headline": "Automation of ring sideroblast identification by deep learning",
+            "datePublished": "2026",
+            "isPartOf": {
+              "@type": "Periodical",
+              "name": "British Journal of Haematology"
+            },
+            "author": {
+              "@id": "https://isennaiken.fr/#person"
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
 </head>
 <body data-section="research">
   <a class="skip-link" href="#main">Aller au contenu</a>
@@ -75,9 +146,9 @@
           </div>
 
           <div class="pub-filters" role="group" aria-label="Filtrer les publications">
-            <button class="chip" type="button" data-filter="all" aria-pressed="true">Tout<span class="chip__count">19</span></button>
+            <button class="chip" type="button" data-filter="all" aria-pressed="true">Tout<span class="chip__count">18</span></button>
             <button class="chip" type="button" data-filter="article" aria-pressed="false">Articles<span class="chip__count">5</span></button>
-            <button class="chip" type="button" data-filter="manuscrit" aria-pressed="false">En cours de publication<span class="chip__count">4</span></button>
+            <button class="chip" type="button" data-filter="manuscrit" aria-pressed="false">En cours de publication<span class="chip__count">3</span></button>
             <button class="chip" type="button" data-filter="orale" aria-pressed="false">Communications orales<span class="chip__count">4</span></button>
             <button class="chip" type="button" data-filter="poster" aria-pressed="false">Posters<span class="chip__count">4</span></button>
             <button class="chip" type="button" data-filter="these" aria-pressed="false">Thèses<span class="chip__count">2</span></button>
@@ -131,14 +202,6 @@
               <span class="pub__year figure-text">2026</span>
               <div>
                 <span class="pub__title">DLBCL segmentation uncertainty quantization reliability analysis</span>
-                <span class="pub__venue">Manuscrit en cours de publication</span>
-              </div>
-              <span class="pub__type pub__type--pending">En cours</span>
-            </li>
-            <li class="pub" data-categories="manuscrit">
-              <span class="pub__year figure-text">2026</span>
-              <div>
-                <span class="pub__title">The regulatory challenge of extracellular vesicles in Europe: classification triggers, biological subtypes, ATMP borders and future-proof pathways</span>
                 <span class="pub__venue">Manuscrit en cours de publication</span>
               </div>
               <span class="pub__type pub__type--pending">En cours</span>
@@ -287,7 +350,6 @@
               </div>
               <ul class="axis__works">
                 <li><b>Mélanome, lymphome de Hodgkin, tumeurs neuroendocrines, sarcomes</b><span>CGFL et INSERM U1231, depuis 2022</span></li>
-                <li><b>Statut réglementaire européen des vésicules</b><span>Outil interactif EVOLVE, manuscrit en cours</span></li>
               </ul>
             </li>
             <li class="axis">
