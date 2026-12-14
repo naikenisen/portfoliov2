@@ -1,0 +1,78 @@
+/*
+ * Mouvement.
+ * - Transitions entre pages (View Transitions, navigateurs compatibles) : l'en-tête reste en place,
+ *   le nom de la rubrique glisse de la porte de l'accueil au titre de la sous-page.
+ * - Ouverture de page : le grand titre « se résout » en passant de la largeur la plus étroite
+ *   à la plus large, comme une coloration qui prend. C'est le seul mouvement non sollicité.
+ * Tout est désactivé quand l'utilisateur demande moins d'animations.
+ */
+
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.35s;
+}
+
+::view-transition-group(door-consulting),
+::view-transition-group(door-research) {
+  animation-duration: 0.55s;
+  animation-timing-function: var(--ease-out);
+}
+
+@keyframes resolve-width {
+  from {
+    font-variation-settings: "wdth" var(--wdth-narrowest);
+    opacity: 0;
+  }
+  to {
+    font-variation-settings: "wdth" var(--wdth-widest);
+    opacity: 1;
+  }
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.js-motion [data-resolve] {
+  animation: resolve-width var(--duration-resolve) var(--ease-out) both;
+}
+
+/* Les éléments marqués entrent juste après le titre, l'un après l'autre */
+.js-motion [data-enter] {
+  animation: rise-in 0.6s var(--ease-out) both;
+  animation-delay: calc(0.35s + var(--enter-index, 0) * 0.09s);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+
+  .js-motion [data-resolve],
+  .js-motion [data-enter] {
+    animation: none;
+  }
+}
+
+[data-enter-index="1"] {
+  --enter-index: 1;
+}
+
+[data-enter-index="2"] {
+  --enter-index: 2;
+}
+
+[data-enter-index="3"] {
+  --enter-index: 3;
+}

@@ -1,7 +1,7 @@
 /*
  * Design tokens.
  * Palette tirée de la coloration H&E (hématoxyline-éosine) :
- *   hématoxyline = encre et GO, éosine = accent et NO GO, verre de lame = fond.
+ *   hématoxyline = encre, conseil, GO ; éosine = recherche, NO GO ; verre de lame = fond.
  * Typographie : une seule famille (Archivo), la largeur variable sert de hiérarchie.
  */
 :root {
@@ -11,9 +11,14 @@
   --color-ink: #1D1A45;
   --color-ink-muted: #55536F;
   --color-eosin: #C23B6B;
+  --color-eosin-deep: #9E2B55;
   --color-eosin-wash: #F7E1E9;
   --color-hema-wash: #E4E4F3;
   --color-rule: #D6D6E4;
+
+  /* Couleur de la rubrique courante (surchargée par [data-section]) */
+  --accent: var(--color-ink);
+  --accent-wash: var(--color-hema-wash);
 
   /* Typographie */
   --font-family: "Archivo", system-ui, sans-serif;
@@ -22,9 +27,10 @@
   --step-1: 1.3125rem;
   --step-2: 1.75rem;
   --step-3: 2.5rem;
-  --step-display: clamp(2.6rem, 7vw, 6.4rem);
+  --step-display: clamp(3rem, 8vw, 7rem);
 
   /* Largeurs Archivo (axe wdth) */
+  --wdth-narrowest: 62;
   --wdth-narrow: 72;
   --wdth-normal: 100;
   --wdth-wide: 115;
@@ -34,11 +40,26 @@
   --gutter: clamp(1.25rem, 4vw, 3.5rem);
   --max-width: 76rem;
   --header-height: 4rem;
-  --section-space: clamp(4rem, 9vw, 7rem);
+  --section-space: clamp(3.5rem, 8vw, 6rem);
 
   /* Formes */
   --radius-pill: 999px;
   --radius-sm: 3px;
+  --radius-md: 6px;
   --rule-strong: 1.5px solid var(--color-ink);
   --rule-soft: 1px solid var(--color-rule);
+
+  /* Mouvement */
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --duration-resolve: 0.9s;
+}
+
+[data-section="consulting"] {
+  --accent: var(--color-ink);
+  --accent-wash: var(--color-hema-wash);
+}
+
+[data-section="research"] {
+  --accent: var(--color-eosin);
+  --accent-wash: var(--color-eosin-wash);
 }

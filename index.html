@@ -4,630 +4,148 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Isen Naiken, pharmacien et chercheur en intelligence artificielle</title>
-  <meta name="description" content="Isen Naiken, docteur en pharmacie et doctorant en IA au laboratoire ImViA (Dijon). Recherche en IA pour l'hématologie et l'oncologie, cofondateur de Nexomedis, président de la Revue de l'IA en Santé, conseil en projets d'intelligence artificielle.">
+  <meta name="description" content="Isen Naiken, docteur en pharmacie et doctorant en IA au laboratoire ImViA (Dijon). Conseil en projets d'intelligence artificielle et recherche en IA pour l'hématologie et l'oncologie.">
+  <link rel="canonical" href="https://isennaiken.fr/">
   <meta property="og:type" content="profile">
   <meta property="og:title" content="Isen Naiken, pharmacien et chercheur en IA">
-  <meta property="og:description" content="Recherche, projets, publications et conseil en intelligence artificielle appliquée à la santé.">
-  <meta property="og:image" content="assets/img/isen-naiken.jpg">
+  <meta property="og:description" content="Conseil en projets d'IA et recherche en IA appliquée à la santé.">
+  <meta property="og:image" content="https://isennaiken.fr/assets/img/isen-naiken.jpg">
   <meta name="theme-color" content="#1D1A45">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
-  <link rel="stylesheet" href="assets/css/main.css">
-  <script type="module" src="assets/js/main.js"></script>
+  <link rel="stylesheet" href="/assets/css/main.css">
+  <link rel="stylesheet" href="/assets/css/pages/home.css">
+  <script src="/assets/js/motion-flag.js"></script>
+  <script type="module" src="/assets/js/main.js"></script>
 </head>
-<body>
+<body data-section="home">
   <a class="skip-link" href="#main">Aller au contenu</a>
 
   <header class="site-header">
     <div class="wrap site-header__inner">
-      <a class="site-header__brand" href="#top">Isen Naiken</a>
+      <a class="site-header__brand" href="/" aria-current="page">Isen Naiken</a>
       <nav class="site-nav" aria-label="Navigation principale">
-        <a class="site-nav__link" href="#travaux">Travaux</a>
-        <a class="site-nav__link" href="#publications">Publications</a>
-        <a class="site-nav__link" href="#conseil">Conseil</a>
-        <a class="site-nav__link" href="#entreprendre">Nexomedis et revue</a>
-        <a class="site-nav__link" href="#parcours">Parcours</a>
+        <a class="site-nav__link site-nav__link--consulting" href="/consulting/">Conseil</a>
+        <a class="site-nav__link site-nav__link--research" href="/research/">Recherche</a>
         <a class="btn btn--small" href="#contact">Me contacter</a>
       </nav>
     </div>
+    <div class="scroll-progress" data-scroll-progress aria-hidden="true"></div>
   </header>
 
   <main id="main">
 
-    <!-- Ouverture -->
-    <section class="hero" id="top">
-      <div class="wrap hero__grid">
+    <section class="home-hero" aria-label="Présentation">
+      <div class="wrap home-hero__grid">
         <div>
-          <h1 class="hero__title"><span>Isen</span> <span>Naiken</span></h1>
-          <p class="hero__statement">Pharmacien et chercheur en intelligence artificielle. Je construis des modèles pour l’hématologie et l’oncologie, et j’aide hôpitaux et entreprises à décider quand l’IA vaut l’investissement.</p>
-          <ul class="roles" aria-label="Activités">
-            <li><a class="roles__link" href="#travaux"><span><span class="roles__name">Doctorant en informatique et IA</span><span class="roles__where">Laboratoire ImViA, Université Bourgogne Europe</span></span><span class="roles__cue">Travaux</span></a></li>
-            <li><a class="roles__link" href="#parcours"><span><span class="roles__name">Docteur en pharmacie</span><span class="roles__where">Ancien interne des hôpitaux, CHU Dijon Bourgogne</span></span><span class="roles__cue">Parcours</span></a></li>
-            <li><a class="roles__link" href="#conseil"><span><span class="roles__name">Conseil en développement et déploiement d’IA</span><span class="roles__where">Santé, recherche, entreprises</span></span><span class="roles__cue">Offre</span></a></li>
-            <li><a class="roles__link" href="#nexomedis"><span><span class="roles__name">Cofondateur et directeur scientifique</span><span class="roles__where">Nexomedis</span></span><span class="roles__cue">Nexomedis</span></a></li>
-            <li><a class="roles__link" href="#revue"><span><span class="roles__name">Président et rédacteur en chef</span><span class="roles__where">Revue de l’Intelligence Artificielle en Santé</span></span><span class="roles__cue">Revue</span></a></li>
-          </ul>
+          <h1 class="home-hero__name" data-resolve><span>Isen</span> <span>Naiken</span></h1>
+          <p class="home-hero__statement" data-enter>Pharmacien et chercheur en intelligence artificielle. Je construis des modèles pour l’hématologie et l’oncologie, et j’aide les organisations à décider quand l’IA vaut l’investissement.</p>
         </div>
-        <figure class="portrait">
-          <img class="portrait__img" src="assets/img/isen-naiken.jpg" width="1100" height="1652" alt="Portrait d’Isen Naiken, bras croisés, devant un bardage en bois.">
-          <figcaption class="portrait__caption">Dijon, Bourgogne-Franche-Comté. Français et anglais.</figcaption>
+        <figure class="home-hero__portrait" data-enter>
+          <img src="/assets/img/isen-naiken.jpg" width="1100" height="1652" alt="Portrait d’Isen Naiken, bras croisés, devant un bardage en bois.">
         </figure>
       </div>
     </section>
 
-    <!-- Bilan -->
-    <section class="record" aria-label="Bilan">
+    <nav class="wrap doors" aria-label="Choisir une rubrique">
+      <a class="door door--consulting" href="/consulting/" data-enter data-enter-index="1">
+        <p class="door__for">Pour les directions, hôpitaux et entreprises</p>
+        <span class="door__name">Conseil</span>
+        <p class="door__pitch">Décider d’un projet d’IA avant d’y investir : besoin, données, coûts, équipe, robustesse.</p>
+        <ul class="door__inside" aria-label="Dans cette rubrique">
+          <li>Test en 5 questions</li>
+          <li>Trois options</li>
+          <li>Références</li>
+        </ul>
+        <span class="door__cue">Voir l’offre de conseil</span>
+      </a>
+      <a class="door door--research" href="/research/" data-enter data-enter-index="2">
+        <p class="door__for">Pour les chercheurs, cliniciens et étudiants</p>
+        <span class="door__name">Recherche</span>
+        <p class="door__pitch">Une IA fiable pour l’hématologie et l’oncologie : publications, thèse, enseignement.</p>
+        <ul class="door__inside" aria-label="Dans cette rubrique">
+          <li>17 publications</li>
+          <li>Thèse sur les CAR-T</li>
+          <li>Enseignement</li>
+        </ul>
+        <span class="door__cue">Voir les publications</span>
+      </a>
+    </nav>
+
+    <section class="section elsewhere" aria-labelledby="elsewhere-title">
       <div class="wrap">
-        <ul class="record__list">
-          <li class="record__item"><span class="record__figure figure-text">17</span><span class="record__label">publications et communications, dont 4 orales en congrès</span></li>
-          <li class="record__item"><span class="record__figure figure-text">220 000 €</span><span class="record__label">de financements de recherche et d’innovation obtenus</span></li>
-          <li class="record__item"><span class="record__figure figure-text">3 prix</span><span class="record__label">Jeune Chercheur du Cancéropôle Est, Les Entrep’ 2025, Datathon ESEO 2025</span></li>
-          <li class="record__item"><span class="record__figure figure-text">2 thèses</span><span class="record__label">d’exercice dirigées, en médecine et en pharmacie</span></li>
+        <div class="section-head">
+          <h2 id="elsewhere-title">Mes autres projets</h2>
+          <p>Une start-up, une revue scientifique, et des vidéos sur l’IA en santé.</p>
+        </div>
+        <ul class="elsewhere__grid">
+          <li class="elsewhere__item">
+            <a class="elsewhere__link" href="https://nexomedis.com" rel="noopener">
+              <p class="elsewhere__role">Cofondateur et directeur scientifique</p>
+              <h3 class="elsewhere__name">Nexomedis</h3>
+              <p class="elsewhere__desc">Des logiciels d’IA pour les établissements de santé, dont l’anticipation des ruptures de médicaments.</p>
+              <span class="elsewhere__url">nexomedis.com</span>
+            </a>
+          </li>
+          <li class="elsewhere__item">
+            <a class="elsewhere__link" href="https://revue-ia-sante.fr" rel="noopener">
+              <p class="elsewhere__role">Président et rédacteur en chef</p>
+              <h3 class="elsewhere__name">Revue de l’IA en Santé</h3>
+              <p class="elsewhere__desc">Une revue à comité de lecture en libre accès, avec dépôt du code obligatoire.</p>
+              <span class="elsewhere__url">revue-ia-sante.fr</span>
+            </a>
+          </li>
+          <li class="elsewhere__item">
+            <a class="elsewhere__link" href="https://www.youtube.com/@neuralrx" rel="noopener">
+              <p class="elsewhere__role">Vidéos</p>
+              <h3 class="elsewhere__name">YouTube</h3>
+              <p class="elsewhere__desc">L’intelligence artificielle en santé, en vidéo.</p>
+              <span class="elsewhere__url">@neuralrx</span>
+            </a>
+          </li>
+          <li class="elsewhere__item">
+            <a class="elsewhere__link" href="https://www.linkedin.com/in/isen-naiken-8774b3145/" rel="noopener">
+              <p class="elsewhere__role">Réseau professionnel</p>
+              <h3 class="elsewhere__name">LinkedIn</h3>
+              <p class="elsewhere__desc">Actualités, publications et projets en cours.</p>
+              <span class="elsewhere__url">Voir le profil</span>
+            </a>
+          </li>
         </ul>
       </div>
     </section>
 
-    <!-- Travaux -->
-    <section class="section" id="travaux" aria-labelledby="travaux-title">
-      <div class="wrap" data-works>
-        <div class="section-head">
-          <h2 id="travaux-title">Travaux</h2>
-          <p>Des modèles d’IA pour la pathologie numérique et l’hématologie, des biomarqueurs sanguins, des outils d’aide à la décision. Le point rouge signale les travaux phares.</p>
+    <section class="section" aria-labelledby="brief-title">
+      <div class="wrap brief">
+        <div class="brief__text">
+          <h2 id="brief-title">En bref</h2>
+          <p class="lede">Interne des hôpitaux au CHU de Dijon, puis chercheur en IA au laboratoire ImViA.</p>
+          <p>Je connais les contraintes d’un établissement de santé de l’intérieur, et je construis moi-même des modèles. C’est ce double regard que j’apporte à la recherche comme au conseil.</p>
         </div>
-
-        <div class="works-filters" role="group" aria-label="Filtrer les travaux">
-          <button class="chip" type="button" data-filter="all" aria-pressed="true">Tout</button>
-          <button class="chip" type="button" data-filter="image" aria-pressed="false">Imagerie et pathologie</button>
-          <button class="chip" type="button" data-filter="bio" aria-pressed="false">Biomarqueurs</button>
-          <button class="chip" type="button" data-filter="llm" aria-pressed="false">LLM</button>
-          <button class="chip" type="button" data-filter="decision" aria-pressed="false">Outils de décision</button>
-          <button class="chip" type="button" data-filter="hopital" aria-pressed="false">Pharmacie hospitalière</button>
-        </div>
-
-        <ul class="works">
-          <li class="work work--key" data-categories="image">
-            <span class="work__year figure-text">2024–</span>
-            <div>
-              <h3 class="work__title">Prédire la réponse aux cellules CAR-T</h3>
-              <p class="work__summary">Thèse de doctorat : une IA multimodale fiable pour prédire la réponse thérapeutique des patients atteints de lymphome diffus à grandes cellules B traités par CAR-T.</p>
-              <ul class="tags"><li>IA multimodale</li><li>Fiabilité</li><li>Hématologie</li></ul>
-            </div>
-            <p class="work__outcome"><b>Laboratoire ImViA</b><span>Au sein des projets CART-IA, IA2HL et INTENSIFY</span></p>
-          </li>
-          <li class="work work--key" data-categories="image">
-            <span class="work__year figure-text">2025–2026</span>
-            <div>
-              <h3 class="work__title">Sidéroblastes en couronne par deep learning</h3>
-              <p class="work__summary">Identification et quantification automatisées des sidéroblastes en couronne sur frottis médullaires, pour réduire la variabilité entre observateurs.</p>
-              <ul class="tags"><li>Vision par ordinateur</li><li>Cytologie</li></ul>
-            </div>
-            <p class="work__outcome"><b>British Journal of Haematology, 2026</b><span>Premier auteur. Prix du Datathon ESEO 2025, challenge ADLIS</span></p>
-          </li>
-          <li class="work work--key" data-categories="image">
-            <span class="work__year figure-text">2025–2026</span>
-            <div>
-              <h3 class="work__title">Immunomarquage virtuel CD30</h3>
-              <p class="work__summary">Un réseau antagoniste génératif produit un immunomarquage CD30 virtuel à partir de biopsies ganglionnaires de lymphome de Hodgkin colorées en HES.</p>
-              <ul class="tags"><li>GAN</li><li>Histopathologie</li></ul>
-            </div>
-            <p class="work__outcome"><b>Projet IA2HL, CHU Dijon</b><span>Posters IABM 2026 et SFH 2026, manuscrit en cours de publication</span></p>
-          </li>
-          <li class="work" data-categories="image">
-            <span class="work__year figure-text">2026</span>
-            <div>
-              <h3 class="work__title">Survie du lymphome sur puces tissulaires</h3>
-              <p class="work__summary">Prédiction de la survie à partir de puces tissulaires (TMA) avec des modèles de fondation et de l’apprentissage automatique.</p>
-              <ul class="tags"><li>Modèles de fondation</li><li>Vision Transformers</li></ul>
-            </div>
-            <p class="work__outcome"><b>Manuscrit en cours de publication</b><span>Prolongé par une thèse de pharmacie dirigée (CLAM modifié et ViT)</span></p>
-          </li>
-          <li class="work" data-categories="image">
-            <span class="work__year figure-text">2026</span>
-            <div>
-              <h3 class="work__title">Fiabilité de la segmentation du DLBCL</h3>
-              <p class="work__summary">Analyse de la fiabilité de la quantification de l’incertitude dans la segmentation des lymphomes diffus à grandes cellules B.</p>
-              <ul class="tags"><li>Segmentation</li><li>Incertitude</li></ul>
-            </div>
-            <p class="work__outcome"><b>Manuscrit en cours de publication</b></p>
-          </li>
-          <li class="work work--key" data-categories="bio">
-            <span class="work__year figure-text">2022–2026</span>
-            <div>
-              <h3 class="work__title">Vésicules extracellulaires comme biomarqueurs</h3>
-              <p class="work__summary">Recherche translationnelle sur les petites vésicules extracellulaires exprimant PD-L1 pour suivre la réponse aux immunothérapies : mélanome, lymphome de Hodgkin, tumeurs neuroendocrines, sarcomes.</p>
-              <ul class="tags"><li>Biomarqueurs</li><li>Immuno-oncologie</li><li>Apprentissage automatique</li></ul>
-            </div>
-            <p class="work__outcome"><b>CGFL et INSERM U1231</b><span>Articles dans Journal of Extracellular Biology et JMIR Research Protocols, communications orales FSEV et ASH 2026, thèse de pharmacie</span></p>
-          </li>
-          <li class="work" data-categories="decision">
-            <span class="work__year figure-text">2026</span>
-            <div>
-              <h3 class="work__title">EVOLVE, le statut réglementaire des vésicules</h3>
-              <p class="work__summary">Un outil interactif qui guide la qualification réglementaire européenne d’un produit à base de vésicules extracellulaires, question par question.</p>
-              <ul class="tags"><li>Réglementaire</li><li>Aide à la décision</li></ul>
-            </div>
-            <p class="work__outcome"><b>Manuscrit en cours de publication</b><span>Critères de classification, frontières des MTI et voies d’avenir en Europe</span></p>
-          </li>
-          <li class="work" data-categories="decision">
-            <span class="work__year figure-text">2026</span>
-            <div>
-              <h3 class="work__title">Observatoire des solutions IA</h3>
-              <p class="work__summary">Décrire un besoin et ses contraintes, comparer des solutions d’IA, estimer coûts et calendrier. <a href="#observatoire">Voir la maquette</a>.</p>
-              <ul class="tags"><li>Aide à la décision</li><li>Coûts</li></ul>
-            </div>
-            <p class="work__outcome"><b>Maquette de démonstration</b><span>Données fictives</span></p>
-          </li>
-          <li class="work" data-categories="llm">
-            <span class="work__year figure-text">2024</span>
-            <div>
-              <h3 class="work__title">Méta-analyse assistée par LLM</h3>
-              <p class="work__summary">Une méthodologie pour cataloguer, à l’aide d’un grand modèle de langage, les dispositifs médicaux utilisés dans le pneumopéritoine progressif préopératoire.</p>
-              <ul class="tags"><li>LLM</li><li>Dispositifs médicaux</li></ul>
-            </div>
-            <p class="work__outcome"><b>EAHP 2024</b><span>Premier auteur</span></p>
-          </li>
-          <li class="work" data-categories="llm">
-            <span class="work__year figure-text">2025–</span>
-            <div>
-              <h3 class="work__title">Assistant pour patients polymédiqués</h3>
-              <p class="work__summary">Un système mixte RAG, système expert et LLM pour la prise en charge des patients diabétiques polymédiqués.</p>
-              <ul class="tags"><li>RAG</li><li>Système expert</li></ul>
-            </div>
-            <p class="work__outcome"><b>Thèse de médecine dirigée</b></p>
-          </li>
-          <li class="work" data-categories="hopital">
-            <span class="work__year figure-text">2025</span>
-            <div>
-              <h3 class="work__title">Production de chimiothérapies</h3>
-              <p class="work__summary">Un algorithme d’optimisation de la production des doses standardisées dans une unité de production en oncologie.</p>
-              <ul class="tags"><li>Optimisation</li><li>Oncologie</li></ul>
-            </div>
-            <p class="work__outcome"><b>Clinique du Parc Drevon</b><span>Internat en pharmacie</span></p>
-          </li>
-          <li class="work" data-categories="hopital decision">
-            <span class="work__year figure-text">2024–</span>
-            <div>
-              <h3 class="work__title">Anticiper les ruptures de médicaments</h3>
-              <p class="work__summary">Un logiciel pour gérer et anticiper les ruptures d’approvisionnement dans les pharmacies hospitalières, du MVP au déploiement.</p>
-              <ul class="tags"><li>Logiciel</li><li>Logistique hospitalière</li></ul>
-            </div>
-            <p class="work__outcome"><b>Nexomedis</b><span>Premier prix de l’innovation Les Entrep’ 2025</span></p>
-          </li>
+        <ul class="facts">
+          <li class="facts__item"><span class="facts__figure figure-text">17</span><span class="facts__label">publications et communications, dont 4 orales en congrès</span></li>
+          <li class="facts__item"><span class="facts__figure figure-text">4 missions</span><span class="facts__label">de conseil IA et data, dont une étude clinique nationale</span></li>
+          <li class="facts__item"><span class="facts__figure figure-text">3 prix</span><span class="facts__label">Jeune Chercheur du Cancéropôle Est, Les Entrep’ 2025, Datathon ESEO 2025</span></li>
+          <li class="facts__item"><span class="facts__figure figure-text">2 thèses</span><span class="facts__label">d’exercice dirigées, en médecine et en pharmacie</span></li>
         </ul>
-        <p class="works__empty" data-works-empty hidden>Aucun travail dans cette catégorie.</p>
       </div>
     </section>
 
-    <!-- Publications -->
-    <section class="section section--flush-top" id="publications" aria-labelledby="publications-title">
-      <div class="wrap">
-        <div class="section-head">
-          <h2 id="publications-title">Publications</h2>
-          <p>Articles, communications orales et posters en hématologie, oncologie et IA médicale. Liste complète et à jour sur <a href="https://orcid.org/0009-0004-5950-5799">ORCID</a>.</p>
-        </div>
-
-        <ul class="pubs ruled-list dated-list">
-          <li><span class="dated-list__date figure-text">2026</span><span><span class="pub__title">Automation of ring sideroblast identification by deep learning</span><span class="pub__venue"><span class="pub__me">Naiken I</span>, Baumeyer J, Rosse C, Maynadié M, Rampon C, Coussement A, Guy J. British Journal of Haematology.</span></span></li>
-          <li><span class="dated-list__date figure-text">2026</span><span><span class="pub__title">Predicting response to anti-PD-(L)1 therapies using plasma-derived extracellular vesicles in NSCLC and advanced melanoma: protocol for a prospective multicenter cohort study</span><span class="pub__venue">Kaderbhai C, Hervieu A, Bertaut A, de Girval C, <span class="pub__me">Naiken I</span>, et al. BMC Cancer, accepté.</span></span></li>
-          <li><span class="dated-list__date figure-text">2025</span><span><span class="pub__title">Monitoring pseudoprogression using circulating small extracellular vesicles expressing PD-L1 in a melanoma patient treated with immune checkpoint inhibitors</span><span class="pub__venue">Nardin C, Vautrot V, <span class="pub__me">Naiken I</span>, et al. Journal of Extracellular Biology, 4:e70066. <a href="https://doi.org/10.1002/jex2.70066">doi:10.1002/jex2.70066</a></span></span></li>
-          <li><span class="dated-list__date figure-text">2025</span><span><span class="pub__title">Small extracellular vesicles as biomarkers in sarcoma follow-up: protocol for a prospective, multicentric pilot study</span><span class="pub__venue">Vautrot V, Hervieu A, Bertaut A, Charon-Barra C, <span class="pub__me">Naiken I</span>, et al. JMIR Research Protocols, 14:e63718.</span></span></li>
-          <li><span class="dated-list__date figure-text">2026</span><span><span class="pub__title">First-in-human study of extracellular vesicle biomarkers to forecast treatment response in Hodgkin lymphoma</span><span class="pub__venue"><span class="pub__me">Naiken I</span>, Stephan M, de Girval C, Garrido C, Casasnovas O, Rossi C, Gobbo J. Communication orale, FSEV 2026.</span></span></li>
-        </ul>
-
-        <details class="pubs-all">
-          <summary class="pubs-all__toggle">Voir les 17 publications et communications</summary>
-          <div class="pub-group">
-            <h3 class="pub-group__title">Manuscrits en cours de publication</h3>
-            <ol class="pub-group__list">
-              <li><cite>Predicting lymphoma survival from tissue microarrays using foundation models and machine learning</cite> (2026).</li>
-              <li><cite>Generative adversarial network-based virtual CD30 immunostaining from HES-stained Hodgkin lymphoma lymph node biopsies</cite> (2026).</li>
-              <li><cite>DLBCL segmentation uncertainty quantization reliability analysis</cite> (2026).</li>
-              <li><cite>The regulatory challenge of extracellular vesicles in Europe: classification triggers, biological subtypes, ATMP borders and future-proof pathways</cite> (2026).</li>
-            </ol>
-            <h3 class="pub-group__title">Articles</h3>
-            <ol class="pub-group__list">
-              <li>Naiken I, Baumeyer J, Rosse C, et al. <cite>Automation of ring sideroblast identification by deep learning.</cite> British Journal of Haematology, 2026.</li>
-              <li>Kaderbhai C, Hervieu A, Bertaut A, de Girval C, Naiken I, et al. <cite>Predicting response to anti-PD-(L)1 therapies using plasma-derived extracellular vesicles in NSCLC and advanced melanoma: protocol for a prospective multicenter cohort study.</cite> BMC Cancer, accepté, 2026.</li>
-              <li>Lepage C, Naiken I, Vautrot V, et al. <cite>Small extracellular vesicles expressing PD-L1 as new biomarker to monitor DP-NET.</cite> Soumis à Endocrine-Related Cancer, 2026.</li>
-              <li>Nardin C, Vautrot V, Naiken I, et al. <cite>Monitoring pseudoprogression using circulating small extracellular vesicles expressing PD-L1 in a melanoma patient treated with immune checkpoint inhibitors.</cite> Journal of Extracellular Biology, 2025.</li>
-              <li>Vautrot V, Hervieu A, Bertaut A, Charon-Barra C, Naiken I, et al. <cite>Small extracellular vesicles as biomarkers in sarcoma follow-up: protocol for a prospective, multicentric pilot study.</cite> JMIR Research Protocols, 2025.</li>
-            </ol>
-            <h3 class="pub-group__title">Communications orales</h3>
-            <ol class="pub-group__list">
-              <li>Naiken I, Vautrot V, Garrido C, Lepage C, Gobbo J. <cite>Exploring exosomal PD-L1 as new biomarker to monitor duodeno-pancreatic neuroendocrine tumors in PRODIGE 31 - REMINET cohort.</cite> REVE 2024.</li>
-              <li>de Girval C, Stephan M, Naiken I, et al. <cite>Immuno-escape markers in EVs: a dynamic blood-based analysis in Hodgkin lymphoma patients.</cite> FSEV 2025.</li>
-              <li>Naiken I, Stephan M, de Girval C, et al. <cite>First-in-human study of extracellular vesicle biomarkers to forecast treatment response in Hodgkin lymphoma.</cite> FSEV 2026.</li>
-              <li><cite>Comprehensive analysis of plasma extracellular vesicles in classic Hodgkin lymphoma patients. Could this biomarker be used as a tool for personalized medicine?</cite> Blood, ASH 2026.</li>
-            </ol>
-            <h3 class="pub-group__title">Posters</h3>
-            <ol class="pub-group__list">
-              <li>Naiken I, Casasnovas O, Martin L, et al. <cite>Generative adversarial network-based virtual CD30 immunostaining from HES-stained Hodgkin lymphoma lymph node biopsies.</cite> IABM 2026.</li>
-              <li>Naiken I, Casasnovas O, Martin L, et al. <cite>Immunomarquage virtuel CD30 basé sur les réseaux de neurones antagonistes génératifs à partir de biopsies ganglionnaires de lymphome de Hodgkin colorées en HES.</cite> SFH 2026.</li>
-              <li>de Girval C, Naiken I, Cullot G, Garrido C, Gobbo J. <cite>Capillary western blot: an automated, fast, and clinically transferable approach to unlocking extracellular vesicle protein biomarkers.</cite> FSEV 2026.</li>
-              <li>Naiken I, Ortega P, Garnier N. <cite>Large language model: a methodology proposal for an assisted meta-analysis to catalog medical devices used in preoperative progressive pneumoperitoneum for the management of complex ventral hernias.</cite> EAHP 2024.</li>
-            </ol>
-            <h3 class="pub-group__title">Thèses</h3>
-            <ol class="pub-group__list">
-              <li>Naiken I. <cite>Modèle d’intelligence artificielle multimodale pour la prédiction de la réponse thérapeutique chez les patients atteints de lymphome diffus à grandes cellules B traités par cellules CAR-T.</cite> Thèse de doctorat, en cours.</li>
-              <li>Naiken I. <cite>Étude de la corrélation du taux circulant de petites vésicules extracellulaires exprimant PD-L1 au taux de la forme soluble plasmatique de PD-L1 dans les lymphomes non hodgkiniens, les tumeurs neuroendocrines, les cancers pulmonaires et les mélanomes métastatiques.</cite> Thèse d’exercice, docteur en pharmacie, 2024.</li>
-            </ol>
-          </div>
-        </details>
-        <p class="more-links">Code sur <a href="https://github.com/naikenisen">GitHub</a>.</p>
-      </div>
-    </section>
-
-    <!-- Conseil -->
-    <section class="section section--paper" id="conseil" aria-labelledby="conseil-title">
-      <div class="wrap">
-        <div class="consult-intro">
-          <h2 class="consult-intro__title" id="conseil-title"><span class="consult-intro__kicker">Conseil</span>La bonne solution, avec ou sans IA.</h2>
-          <div>
-            <p>J’accompagne entreprises, institutions et équipes de recherche avant qu’elles n’investissent dans un projet d’IA : besoin, données, infrastructure, équipe et robustesse des modèles.</p>
-            <p>Je construis moi-même des modèles et j’ai travaillé à l’hôpital. Je sais ce qu’un modèle promet, et ce qu’il coûte vraiment de l’amener en production.</p>
-            <a class="btn" href="#contact">Parler de votre projet</a>
-          </div>
-        </div>
-
-        <!-- Test de maturité -->
-        <div class="sub-head" id="test">
-          <h3>Votre projet est-il prêt&nbsp;?</h3>
-          <p>Cinq points décident de la réussite d’un projet d’IA, avant même le choix de la technologie. Répondez franchement : le résultat indique par où commencer.</p>
-        </div>
-        <div class="readiness" data-readiness data-contact-email="isennaiken3@gmail.com">
-          <form data-readiness-form novalidate>
-            <ol class="readiness__questions">
-              <li class="question"><fieldset>
-                <legend>Le besoin est formulé en termes métier, avec un critère de réussite mesurable.</legend>
-                <p class="question__hint">Sans cela, on obtient une solution qui ne répond pas aux attentes des utilisateurs.</p>
-                <div class="choices">
-                  <label class="choice"><input type="radio" name="besoin" value="oui"><span>Oui</span></label>
-                  <label class="choice"><input type="radio" name="besoin" value="incertain"><span>Pas sûr</span></label>
-                  <label class="choice"><input type="radio" name="besoin" value="non"><span>Non</span></label>
-                </div>
-              </fieldset></li>
-              <li class="question"><fieldset>
-                <legend>Les données existent, en quantité et en qualité suffisantes, et vous avez le droit de les utiliser.</legend>
-                <p class="question__hint">Volumétrie, structure, RGPD, hébergement HDS pour les données de santé.</p>
-                <div class="choices">
-                  <label class="choice"><input type="radio" name="donnees" value="oui"><span>Oui</span></label>
-                  <label class="choice"><input type="radio" name="donnees" value="incertain"><span>Pas sûr</span></label>
-                  <label class="choice"><input type="radio" name="donnees" value="non"><span>Non</span></label>
-                </div>
-              </fieldset></li>
-              <li class="question"><fieldset>
-                <legend>Vous avez vérifié qu’une solution sans IA ne suffirait pas.</legend>
-                <p class="question__hint">Règles métier, statistiques ou tableaux de bord sont parfois plus efficaces et moins coûteux.</p>
-                <div class="choices">
-                  <label class="choice"><input type="radio" name="techno" value="oui"><span>Oui</span></label>
-                  <label class="choice"><input type="radio" name="techno" value="incertain"><span>Pas sûr</span></label>
-                  <label class="choice"><input type="radio" name="techno" value="non"><span>Non</span></label>
-                </div>
-              </fieldset></li>
-              <li class="question"><fieldset>
-                <legend>Le coût d’entraînement, d’hébergement et d’exploitation est estimé.</legend>
-                <p class="question__hint">Une infrastructure surdimensionnée pèse sur le budget pendant toute la vie du projet.</p>
-                <div class="choices">
-                  <label class="choice"><input type="radio" name="infra" value="oui"><span>Oui</span></label>
-                  <label class="choice"><input type="radio" name="infra" value="incertain"><span>Pas sûr</span></label>
-                  <label class="choice"><input type="radio" name="infra" value="non"><span>Non</span></label>
-                </div>
-              </fieldset></li>
-              <li class="question"><fieldset>
-                <legend>Les compétences pour construire, évaluer et maintenir la solution sont identifiées.</legend>
-                <p class="question__hint">Un projet ambitieux échoue souvent faute des bons profils au bon moment.</p>
-                <div class="choices">
-                  <label class="choice"><input type="radio" name="equipe" value="oui"><span>Oui</span></label>
-                  <label class="choice"><input type="radio" name="equipe" value="incertain"><span>Pas sûr</span></label>
-                  <label class="choice"><input type="radio" name="equipe" value="non"><span>Non</span></label>
-                </div>
-              </fieldset></li>
-            </ol>
-          </form>
-
-          <aside class="verdict" data-verdict data-state="pending" aria-live="polite">
-            <p class="verdict__progress" data-verdict-progress>0 réponse sur 5</p>
-            <span class="verdict__word" data-verdict-word>GO&nbsp;?</span>
-            <p data-verdict-text>Répondez aux cinq questions pour obtenir une première lecture de votre projet.</p>
-            <ul class="verdict__reco" data-verdict-reco hidden></ul>
-            <a class="btn" href="#contact" data-verdict-send hidden>Envoyer ce résultat à Isen</a>
-            <p class="verdict__note">Indication de départ, pas un diagnostic : le vrai GO / NO GO se décide sur l’audit de vos données.</p>
-          </aside>
-        </div>
-
-        <!-- Démarche -->
-        <div class="sub-head">
-          <h3>Décider avant de construire</h3>
-          <p>Six phases, avec un jalon de décision explicite à l’issue du cadrage et de l’analyse des données.</p>
-        </div>
-        <div class="decision-path">
-          <div>
-            <h4>Cadrer et évaluer</h4>
-            <ol class="steps">
-              <li><span class="steps__n figure-text">1</span><span><b>Définition du besoin</b><small>Usages, attentes, contraintes juridiques</small></span></li>
-              <li><span class="steps__n figure-text">2</span><span><b>Analyse des données</b><small>État, structure, volumétrie, faisabilité</small></span></li>
-            </ol>
-          </div>
-          <div class="gate" aria-hidden="true">
-            <span class="gate__line"></span>
-            <span class="gate__mark">GO<br><span class="gate__no">NO GO</span><small>jalon de décision</small></span>
-          </div>
-          <div class="branches">
-            <div class="branch">
-              <h4>GO : concevoir et préparer</h4>
-              <ol class="steps">
-                <li><span class="steps__n figure-text">3</span><span><b>Méthodes et solutions</b><small>État de l’art, frameworks, comparaison des options</small></span></li>
-                <li><span class="steps__n figure-text">4</span><span><b>Infrastructure</b><small>CPU, GPU, stockage, hébergement local ou cloud</small></span></li>
-                <li><span class="steps__n figure-text">5</span><span><b>Équipe et compétences</b><small>Rôles, fiches de poste, évaluation des candidats</small></span></li>
-                <li><span class="steps__n figure-text">6</span><span><b>Robustesse des modèles</b><small>Données hors distribution, hallucinations, injections de prompt</small></span></li>
-              </ol>
-            </div>
-            <div class="branch branch--nogo">
-              <h4>NO GO : revoir le besoin ou arrêter</h4>
-              <p class="muted">Avec une recommandation argumentée : reformuler la question, collecter d’autres données, ou retenir une solution sans IA.</p>
-            </div>
-          </div>
-        </div>
-        <p class="decision-path__note">Un NO GO n’est pas un échec. C’est un budget que vous n’avez pas engagé sur un projet qui ne pouvait pas aboutir.</p>
-
-        <!-- Offres -->
-        <div class="sub-head">
-          <h3>Trois domaines d’intervention</h3>
-          <p>Chaque intervention produit un livrable qui vous sert à décider, que la suite se fasse avec moi, avec votre équipe ou avec un autre prestataire.</p>
-        </div>
-        <div class="offers">
-          <article class="offer">
-            <div class="offer__intro">
-              <p class="offer__phase">Phases 1 et 2</p>
-              <h4 class="offer__title">Cadrage et faisabilité</h4>
-              <p class="offer__goal">Décider de poursuivre, réorienter ou arrêter le projet.</p>
-            </div>
-            <div>
-              <h5 class="offer__label">Ce que je fais</h5>
-              <ul class="offer__list">
-                <li>Échanger avec les utilisateurs, la direction et les acteurs impliqués, juristes compris</li>
-                <li>Qualifier la question : prédiction, classification, génération</li>
-                <li>Auditer l’état et la structure de vos bases de données</li>
-                <li>Distinguer ce qu’une analyse sans IA suffit à résoudre</li>
-              </ul>
-            </div>
-            <div>
-              <h5 class="offer__label">Ce que vous recevez</h5>
-              <ul class="offer__list offer__list--deliverables">
-                <li>Note de cadrage : périmètre, exigences, contraintes</li>
-                <li>Décision GO / NO GO argumentée</li>
-                <li>Cahier des charges</li>
-              </ul>
-            </div>
-          </article>
-          <article class="offer">
-            <div class="offer__intro">
-              <p class="offer__phase">Phases 3 et 4</p>
-              <h4 class="offer__title">Conception technologique</h4>
-              <p class="offer__goal">Choisir une approche et une infrastructure proportionnées au besoin.</p>
-            </div>
-            <div>
-              <h5 class="offer__label">Ce que je fais</h5>
-              <ul class="offer__list">
-                <li>Étudier l’état de l’art et les méthodes adaptées au problème</li>
-                <li>Cartographier et comparer les solutions selon la performance attendue</li>
-                <li>Dimensionner les ressources d’entraînement ou d’inférence</li>
-                <li>Définir l’hébergement : local ou cloud, serveurs certifiés HDS</li>
-              </ul>
-            </div>
-            <div>
-              <h5 class="offer__label">Ce que vous recevez</h5>
-              <ul class="offer__list offer__list--deliverables">
-                <li>Note méthodologique et plan d’expérimentation</li>
-                <li>Étude de dimensionnement et d’hébergement avec estimation du coût</li>
-              </ul>
-            </div>
-          </article>
-          <article class="offer">
-            <div class="offer__intro">
-              <p class="offer__phase">Phases 5 et 6</p>
-              <h4 class="offer__title">Préparation de la mise en œuvre</h4>
-              <p class="offer__goal">Réunir les bonnes compétences et préparer l’évaluation des modèles.</p>
-            </div>
-            <div>
-              <h5 class="offer__label">Ce que je fais</h5>
-              <ul class="offer__list">
-                <li>Définir les rôles à mobiliser et rédiger des fiches de poste réalistes</li>
-                <li>Évaluer les candidats</li>
-                <li>Choisir les méthodes d’évaluation des modèles</li>
-                <li>Définir les tests : hors distribution, hallucinations, injections de prompt</li>
-              </ul>
-            </div>
-            <div>
-              <h5 class="offer__label">Ce que vous recevez</h5>
-              <ul class="offer__list offer__list--deliverables">
-                <li>Liste argumentée des profils recommandés</li>
-                <li>Méthodologie d’évaluation de la robustesse</li>
-              </ul>
-            </div>
-          </article>
-        </div>
-        <p class="offers__foot">Chaque intervention est cadrée et chiffrée selon votre périmètre après un premier échange. Un suivi pendant la mise en œuvre peut être convenu.</p>
-
-        <!-- Services complémentaires -->
-        <div class="extras">
-          <div>
-            <h4 class="extras__title">Former vos équipes</h4>
-            <p class="muted">Une formation en e-learning pour des usages de l’IA plus maîtrisés :</p>
-            <ol class="extras__list">
-              <li>Optimiser l’utilisation des outils d’IA.</li>
-              <li>Comprendre leurs limites et savoir y faire face.</li>
-              <li>Identifier et valoriser l’intervention humaine.</li>
-            </ol>
-            <h4 class="extras__title" id="observatoire">Observatoire des solutions IA</h4>
-            <p class="muted">Un outil d’aide au choix : décrire un besoin et ses contraintes, comparer les solutions, estimer les coûts et le calendrier.</p>
-          </div>
-          <figure class="screenshot">
-            <img src="assets/img/observatoire.jpg" width="1600" height="900" loading="lazy" alt="Capture de l’Observatoire des solutions IA : une demande de résumé de dossiers confidentiels, trois solutions classées par déployabilité, efficacité et confidentialité, et le détail des coûts de l’option recommandée.">
-            <figcaption>Maquette de démonstration sur données fictives, non validée pour un usage opérationnel.</figcaption>
-          </figure>
-        </div>
-
-        <!-- Missions -->
-        <div class="missions" id="missions">
-          <h3 class="missions__title">Missions de conseil</h3>
-          <p class="missions__intro">Des projets d’IA en santé où les décisions de données, de budget et de conformité pesaient autant que le modèle.</p>
-          <ol class="missions__list">
-            <li class="mission">
-              <span class="mission__year figure-text">2025–2026</span>
-              <div><h4 class="mission__name">Étude clinique nationale INTENSIFY</h4><p class="mission__where">LYSA, Lyon. Expertise IA et data.</p></div>
-              <ul class="mission__points">
-                <li><b>Données :</b> cahier des charges sur la qualité et la structuration des données, consulté avant chaque décision d’acquisition.</li>
-                <li><b>Partenariats :</b> évaluation et arbitrage de chaque partenariat.</li>
-                <li><b>Conformité :</b> RGPD et AI Act, serveurs certifiés HDS, pseudonymisation et anonymisation.</li>
-              </ul>
-            </li>
-            <li class="mission">
-              <span class="mission__year figure-text">2024–2026</span>
-              <div><h4 class="mission__name">Projet IA2HL</h4><p class="mission__where">CHU de Dijon. Expertise IA et data.</p></div>
-              <ul class="mission__points">
-                <li><b>Faisabilité :</b> évaluation des objectifs et décisions formelles de GO / NO GO.</li>
-                <li><b>Budget :</b> pilotage budgétaire et priorisation des investissements.</li>
-                <li><b>Infrastructure et équipe :</b> choix des machines GPU et des profils à recruter.</li>
-              </ul>
-            </li>
-            <li class="mission">
-              <span class="mission__year figure-text">2024</span>
-              <div><h4 class="mission__name">Projet CART-IA</h4><p class="mission__where">CHU de Dijon. Montage financier et cadrage IA.</p></div>
-              <ul class="mission__points">
-                <li><b>Financement :</b> réponses aux appels à projets et feuille de route.</li>
-                <li><b>Données :</b> objectifs, faisabilité technique, dimensionnement des données à recueillir.</li>
-              </ul>
-            </li>
-            <li class="mission">
-              <span class="mission__year figure-text">2023</span>
-              <div><h4 class="mission__name">Architecture de base de données</h4><p class="mission__where">INSERM UMR 1231, équipe HSP-pathies, Dijon.</p></div>
-              <ul class="mission__points">
-                <li><b>Architecture et hébergement :</b> centraliser le stockage, fluidifier l’analyse et assurer le contrôle qualité.</li>
-              </ul>
-            </li>
-          </ol>
-        </div>
-      </div>
-    </section>
-
-    <!-- Entreprendre, éditer, transmettre -->
-    <section class="section" id="entreprendre" aria-labelledby="entreprendre-title">
-      <div class="wrap">
-        <div class="section-head">
-          <h2 id="entreprendre-title">Entreprendre, éditer, transmettre</h2>
-          <p>Amener la recherche jusqu’aux utilisateurs, exiger de la rigueur dans les publications d’IA en santé, et former la génération suivante.</p>
-        </div>
-        <div class="ventures">
-          <article class="venture" id="nexomedis">
-            <p class="venture__role">Cofondateur et directeur scientifique, depuis 2024</p>
-            <h3 class="venture__title">Nexomedis</h3>
-            <p>Une société qui conçoit des logiciels augmentés par l’IA pour les établissements de santé : diagnostic assisté par deep learning, puis optimisation des processus logistiques, comme l’anticipation des ruptures de médicaments.</p>
-            <ul class="venture__points">
-              <li>Sélectionnée par l’incubateur régional DECA-BFC</li>
-              <li>Lauréate de l’appel à projets Deeptech</li>
-              <li>Premier prix de l’innovation Les Entrep’ 2025, avec une équipe d’élèves ingénieurs de l’ESEO, Polytech Dijon et l’ESTP</li>
-            </ul>
-          </article>
-          <article class="venture" id="revue">
-            <p class="venture__role">Président et rédacteur en chef, depuis 2025</p>
-            <h3 class="venture__title">Revue de l’IA en Santé</h3>
-            <p>Une revue scientifique à comité de lecture, en libre accès, que j’ai créée. Sa ligne éditoriale : les innovations d’ingénierie qui ont un impact mesurable en production.</p>
-            <ul class="venture__points">
-              <li>Dépôt du code en open source obligatoire</li>
-              <li>Science ouverte et recherche reproductible</li>
-            </ul>
-          </article>
-          <article class="venture" id="enseignement">
-            <p class="venture__role">Enseignant vacataire et directeur de thèses</p>
-            <h3 class="venture__title">Enseignement</h3>
-            <p>Cours de machine learning, deep learning et traitement du signal en M1 SIA, M1 Innovative Drugs, à l’UFR STAPS et à la Summer School INTHERAPI.</p>
-            <ul class="venture__points">
-              <li>Direction d’une thèse de médecine et d’une thèse de pharmacie</li>
-              <li>Encadrement de stagiaires de Master 1 Biologie-Santé et de Master 2 Santé et IA</li>
-              <li>Correspondant universitaire de la Humanitarian for Empowerment Foundation, 2023–2025</li>
-            </ul>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Financements, prix, compétences -->
-    <section class="section section--flush-top" id="distinctions" aria-labelledby="distinctions-title">
-      <div class="wrap split">
+    <section class="contact-band" id="contact" aria-labelledby="contact-title">
+      <div class="wrap contact-band__grid">
         <div>
-          <h2 class="column-title" id="distinctions-title">Financements et prix</h2>
-          <ul class="ruled-list">
-            <li class="fund"><span><b>Projet IA-Immuno</b><small>AAP Structuration de la recherche, Région Bourgogne-Franche-Comté et UBFC, Graduate School INTHERAPI. Avec l’INSERM U1231 et le laboratoire ImViA</small></span><span class="fund__amount figure-text">170 000 €</span></li>
-            <li class="fund"><span><b>Projet IA2HL</b><small>AAP Soutien à l’émergence de projets, Cancéropôle Est. Avec le CHU de Dijon</small></span><span class="fund__amount figure-text">25 000 €</span></li>
-            <li class="fund"><span><b>Nexomedis</b><small>Subvention de l’incubateur DECA-BFC</small></span><span class="fund__amount figure-text">25 000 €</span></li>
-            <li class="fund"><span><b>Nexomedis</b><small>Appel à projets Deeptech</small></span><span class="fund__amount figure-text">Lauréat</span></li>
-            <li class="fund"><span><b>Prix Jeune Chercheur</b><small>Cancéropôle Est</small></span><span class="fund__amount figure-text">Prix</span></li>
-            <li class="fund"><span><b>Les Entrep’ 2025</b><small>Premier prix de l’innovation</small></span><span class="fund__amount figure-text">Prix</span></li>
-            <li class="fund"><span><b>Datathon ESEO 2025</b><small>Challenge ADLIS, sidéroblastes en couronne</small></span><span class="fund__amount figure-text">Prix</span></li>
-          </ul>
+          <h2 class="contact-band__title" id="contact-title">Écrivez-moi.</h2>
+          <p class="muted">Pour un projet d’IA, une collaboration de recherche, une soumission à la revue ou une intervention.</p>
         </div>
         <div>
-          <h2 class="column-title">Compétences</h2>
-          <ul class="ruled-list">
-            <li class="skill"><b>Cadrage et faisabilité</b><span>Décisions GO / NO GO, audit de la qualité et de la volumétrie des données</span></li>
-            <li class="skill"><b>Pilotage et ROI</b><span>Allocation des ressources, priorisation budgétaire</span></li>
-            <li class="skill"><b>Architecture et équipes</b><span>Infrastructures de calcul, compétences à recruter</span></li>
-            <li class="skill"><b>Réglementaire et données de santé</b><span>HDS, RGPD, AI Act, préparation aux audits</span></li>
-            <li class="skill"><b>Synthèse pour les dirigeants</b><span>Alignement entre direction, experts techniques, juristes et scientifiques</span></li>
-            <li class="skill"><b>Affaires publiques</b><span>Positionnement des projets auprès des pouvoirs publics</span></li>
-          </ul>
-          <div class="tech">
-            <h3 class="tech__title">Côté technique</h3>
-            <ul class="tags tags--large">
-              <li>Deep learning</li><li>Vision par ordinateur</li><li>Pathologie numérique</li><li>Vision Transformers</li>
-              <li>GAN</li><li>Segmentation</li><li>Quantification de l’incertitude</li><li>IA multimodale</li>
-              <li>LLM et RAG</li><li>Systèmes experts</li><li>Bases de données</li><li>GPU et hébergement</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Parcours -->
-    <section class="section section--paper" id="parcours" aria-labelledby="parcours-title">
-      <div class="wrap split">
-        <div>
-          <h2 class="column-title" id="parcours-title">Pharmacien, puis chercheur en IA</h2>
-          <p class="lede">J’ai été interne des hôpitaux au CHU de Dijon avant de construire des modèles au laboratoire ImViA.</p>
-          <p class="muted">Pharmacie clinique en cardiologie, neurochirurgie et orthopédie, achats et appels d’offres de dispositifs médicaux, essais de phase précoce au CGFL, production de chimiothérapies : je connais les contraintes d’un établissement de santé de l’intérieur. C’est ce qui me permet de juger si un modèle tiendra face à la réalité du terrain.</p>
-        </div>
-        <ol class="ruled-list dated-list">
-          <li><span class="dated-list__date figure-text">2026</span><span>Doctorat en informatique et IA<small>Laboratoire ImViA, Université Bourgogne Europe</small></span></li>
-          <li><span class="dated-list__date figure-text">En cours</span><span>DES de pharmacie hospitalière<small>Développement et sécurisation des produits de santé</small></span></li>
-          <li><span class="dated-list__date figure-text">2025</span><span>Master 2 Recherche Santé et Intelligence Artificielle<small>Université de Bourgogne</small></span></li>
-          <li><span class="dated-list__date figure-text">2023–2025</span><span>Interne des hôpitaux<small>CHU Dijon Bourgogne, CGFL, Clinique du Parc Drevon</small></span></li>
-          <li><span class="dated-list__date figure-text">2024</span><span>Diplôme d’État de docteur en pharmacie<small>Université de Bourgogne</small></span></li>
-          <li><span class="dated-list__date figure-text">2023</span><span>Concours national de l’internat en pharmacie<small>Classé 345<sup>e</sup></small></span></li>
-          <li><span class="dated-list__date figure-text">2022</span><span>Master 1 Recherche en neurologie et psychiatrie<small>Double cursus</small></span></li>
-        </ol>
-      </div>
-    </section>
-
-    <!-- Contact -->
-    <section class="section contact" id="contact" aria-labelledby="contact-title">
-      <div class="wrap contact__grid">
-        <div>
-          <h2 class="contact__title" id="contact-title">Écrivez-moi.</h2>
-          <ul class="contact__reasons">
-            <li>Pour un projet d’IA à cadrer ou à évaluer</li>
-            <li>Pour une collaboration de recherche ou une soumission à la revue</li>
-            <li>Pour un cours, une intervention ou un encadrement</li>
-          </ul>
-        </div>
-        <div>
-          <a class="contact__mail" href="mailto:isennaiken3@gmail.com">isennaiken3@gmail.com</a>
-          <ul class="contact__links">
+          <a class="contact-band__mail" href="mailto:isennaiken3@gmail.com">isennaiken3@gmail.com</a>
+          <ul class="contact-band__links">
             <li><a href="https://www.linkedin.com/in/isen-naiken-8774b3145/">LinkedIn</a></li>
             <li><a href="https://orcid.org/0009-0004-5950-5799">ORCID</a></li>
             <li><a href="https://github.com/naikenisen">GitHub</a></li>
+            <li><a href="https://www.youtube.com/@neuralrx">YouTube</a></li>
           </ul>
         </div>
       </div>

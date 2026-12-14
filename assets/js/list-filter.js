@@ -1,23 +1,22 @@
 /**
- * Filtre du catalogue de travaux.
+ * Filtre générique de liste par catégorie.
  *
- * Balisage attendu dans `root` :
+ * Balisage attendu dans `root` ([data-filter-list]) :
  *   - des boutons [data-filter="<catégorie>|all"] avec aria-pressed ;
  *   - des éléments [data-categories="cat1 cat2"] à afficher ou masquer ;
- *   - un message [data-works-empty] affiché quand rien ne correspond.
+ *   - un message [data-filter-empty] affiché quand rien ne correspond.
  */
-export function initWorksFilter(root) {
+export function initListFilter(root) {
   if (!root) return;
 
   const buttons = root.querySelectorAll('[data-filter]');
   const items = root.querySelectorAll('[data-categories]');
-  const empty = root.querySelector('[data-works-empty]');
+  const empty = root.querySelector('[data-filter-empty]');
 
   function apply(filter) {
     let visible = 0;
     for (const item of items) {
-      const categories = item.dataset.categories.split(' ');
-      const match = filter === 'all' || categories.includes(filter);
+      const match = filter === 'all' || item.dataset.categories.split(' ').includes(filter);
       item.hidden = !match;
       if (match) visible += 1;
     }

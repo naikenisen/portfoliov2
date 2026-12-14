@@ -16,40 +16,51 @@ python3 -m http.server 8000
 ## Structure
 
 ```
-index.html                     Contenu de toutes les sections
+index.html                     Accueil : identité, accès au conseil et à la recherche, autres projets
+consulting/index.html          isennaiken.fr/consulting : offre de conseil
+research/index.html            isennaiken.fr/research : publications et recherche
 assets/
   img/                         Photos et captures (optimisées pour le web)
   css/
-    main.css                   Point d'entrée : importe les autres fichiers dans l'ordre
-    tokens.css                 Couleurs, typographie, espacements (variables CSS)
+    main.css                   Styles communs (importe les fichiers ci-dessous dans l'ordre)
+    tokens.css                 Couleurs, typographie, espacements ; couleur de rubrique via [data-section]
     base.css                   Reset, éléments HTML, utilitaires
-    layout.css                 Conteneur, en-tête, sections, grilles, pied de page
+    layout.css                 En-tête, gabarit des sous-pages, sommaire, sections, contact, pied de page
     components.css             Boutons, étiquettes, puces, listes réglées et datées
-    sections/                  Un fichier par section de la page
+    motion.css                 Transitions entre pages et animations d'ouverture
+    pages/home.css             Styles propres à l'accueil
+    pages/consulting.css       Styles propres à la page Conseil
+    pages/research.css         Styles propres à la page Recherche
   js/
-    main.js                    Point d'entrée : initialise les modules
-    works-filter.js            Filtre du catalogue de travaux
+    motion-flag.js             Chargé dans <head> : active les animations avant le premier rendu
+    main.js                    Point d'entrée : initialise les modules présents sur la page
+    navigation.js              Barre de lecture et sommaire qui suit la section en cours
+    list-filter.js             Filtre des publications par type
     readiness-test.js          Test « Votre projet est-il prêt ? » (verdict GO / NO GO)
 documents/                     Sources privées (CV, présentation) : ignoré par git
 ```
 
+Chaque page charge `main.css` puis sa feuille dans `pages/`. L'en-tête et le pied de page sont
+répétés dans les trois fichiers HTML (site statique sans étape de build) : une modification
+de navigation se fait dans les trois.
+
 ## Conventions
 
-- **Classes CSS** en BEM : `bloc`, `bloc__element`, `bloc--variante` (ex. `work`, `work__title`, `work--key`).
-- **Comportements JavaScript** branchés sur des attributs `data-*` (ex. `data-works`, `data-readiness`),
-  jamais sur les classes de style : on peut restyler sans casser le JS.
-- **Couleurs** : toujours via les variables de `tokens.css`. La palette vient de la coloration H&E
-  (hématoxyline pour l'encre et le GO, éosine pour l'accent et le NO GO).
+- **Classes CSS** en BEM : `bloc`, `bloc__element`, `bloc--variante` (ex. `door`, `door__name`, `door--research`).
+- **Comportements JavaScript** branchés sur des attributs `data-*` (ex. `data-toc`, `data-readiness`),
+  jamais sur les classes de style.
+- **Couleurs** : toujours via `tokens.css`. Palette H&E : hématoxyline (encre) pour le conseil,
+  éosine (rose) pour la recherche. `<body data-section="consulting|research">` fixe la couleur de rubrique.
 - **Typographie** : une seule famille, Archivo ; la hiérarchie passe par l'axe de largeur (`wdth`).
+- **Animations** : `data-resolve` (titre qui s'élargit à l'ouverture), `data-enter` et
+  `data-enter-index` (entrée décalée). Toutes respectent `prefers-reduced-motion`.
 
 ## Modifier le contenu
 
-- **Ajouter un travail** : copier un `<li class="work">` dans la section `#travaux` et renseigner
-  `data-categories` avec une ou plusieurs catégories du filtre (`image`, `bio`, `llm`, `decision`, `hopital`).
-  Ajouter `work--key` pour le signaler comme travail phare.
-- **Ajouter une publication** : la sélection est dans `.pubs`, la liste complète dans `.pubs-all`.
-  Penser à mettre à jour le compteur dans le bandeau `.record`.
-- **Modifier le test** : les questions et prestations associées sont dans `QUESTIONS`
+- **Ajouter une publication** (`research/index.html`) : copier un `<li class="pub">`, renseigner
+  `data-categories` (`article`, `manuscrit`, `orale`, `poster`, `these`), puis mettre à jour
+  les compteurs des boutons de filtre et ceux de l'accueil.
+- **Modifier le test** : questions et prestations associées dans `QUESTIONS`
   (`assets/js/readiness-test.js`) ; les noms des boutons radio du HTML doivent correspondre aux clés.
 
 ## Publier

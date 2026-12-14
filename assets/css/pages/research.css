@@ -1,0 +1,214 @@
+/* Page Recherche : publications, axes, enseignement, prix, parcours */
+
+/* Filtres de publications */
+.pub-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+}
+
+[data-section="research"] .chip[aria-pressed="true"] {
+  background: var(--color-eosin);
+  border-color: var(--color-eosin);
+  color: #fff;
+}
+
+.chip__count {
+  margin-left: 0.35rem;
+  font-variation-settings: "wdth" var(--wdth-narrow);
+  opacity: 0.7;
+}
+
+/* Liste des publications */
+.pubs {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: var(--rule-strong);
+}
+
+.pub {
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr) 9rem;
+  gap: 0.4rem 1.75rem;
+  padding-block: 1.2rem;
+  border-bottom: var(--rule-soft);
+  animation: pub-in 0.35s var(--ease-out) both;
+}
+
+@keyframes pub-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+.pub__year {
+  padding-top: 0.1rem;
+  color: var(--color-ink-muted);
+}
+
+.pub__title {
+  display: block;
+  margin-bottom: 0.3rem;
+  font-size: var(--step-0);
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.pub__authors,
+.pub__venue {
+  display: block;
+  font-size: var(--step--1);
+  line-height: 1.45;
+  color: var(--color-ink-muted);
+}
+
+.pub__venue {
+  margin-top: 0.15rem;
+  color: var(--color-ink);
+}
+
+.pub__me {
+  font-weight: 700;
+  color: var(--color-ink);
+}
+
+.pub__type {
+  justify-self: start;
+  align-self: start;
+  padding: 0.2rem 0.65rem;
+  border-radius: var(--radius-pill);
+  background: var(--color-eosin-wash);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--color-eosin-deep);
+  white-space: nowrap;
+}
+
+.pub__type--pending {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--color-rule);
+  color: var(--color-ink-muted);
+}
+
+.pubs__empty {
+  padding: 1.5rem 0;
+  color: var(--color-ink-muted);
+}
+
+.pubs__more {
+  margin-top: 1.25rem;
+  font-size: var(--step--1);
+}
+
+/* Axes de recherche */
+.axes {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: var(--rule-strong);
+}
+
+.axis {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+  gap: 1rem 2.5rem;
+  padding-block: 1.75rem;
+  border-bottom: var(--rule-soft);
+}
+
+.axis__title {
+  margin-bottom: 0.5rem;
+  font-size: var(--step-1);
+}
+
+.axis--key .axis__title::after {
+  content: "";
+  display: inline-block;
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-left: 0.5rem;
+  border-radius: 50%;
+  background: var(--color-eosin);
+  vertical-align: 0.25em;
+}
+
+.axis__summary {
+  margin: 0;
+  font-size: 0.975rem;
+  color: var(--color-ink-muted);
+}
+
+.axis__works {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.axis__works li {
+  padding: 0.5rem 0;
+  border-top: var(--rule-soft);
+  font-size: 0.95rem;
+}
+
+.axis__works li:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.axis__works b {
+  display: block;
+  font-weight: 650;
+}
+
+.axis__works span {
+  font-size: var(--step--1);
+  color: var(--color-ink-muted);
+}
+
+/* Enseignement, prix */
+.split-lists {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 2rem clamp(2rem, 5vw, 4rem);
+}
+
+.split-lists h3 {
+  margin-bottom: 1rem;
+}
+
+.ruled-list b {
+  display: block;
+  font-weight: 700;
+}
+
+.ruled-list small {
+  display: block;
+  font-size: 0.87rem;
+  color: var(--color-ink-muted);
+}
+
+@media (max-width: 960px) {
+  .axis,
+  .split-lists {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 700px) {
+  .pub {
+    grid-template-columns: 3.5rem minmax(0, 1fr);
+  }
+
+  .pub__type {
+    grid-column: 2;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pub {
+    animation: none;
+  }
+}

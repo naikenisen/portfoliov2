@@ -1,14 +1,6 @@
-/* Point d'entrée des styles : l'ordre compte (tokens, base, puis du général au particulier). */
+/* Styles communs à toutes les pages. Chaque page ajoute ensuite sa feuille dans pages/. */
 @import url("tokens.css");
 @import url("base.css");
 @import url("layout.css");
 @import url("components.css");
-
-@import url("sections/hero.css");
-@import url("sections/record.css");
-@import url("sections/works.css");
-@import url("sections/publications.css");
-@import url("sections/consulting.css");
-@import url("sections/ventures.css");
-@import url("sections/distinctions.css");
-@import url("sections/contact.css");
+@import url("motion.css");

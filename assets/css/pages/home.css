@@ -1,0 +1,319 @@
+/* Accueil : identité, deux portes (conseil, recherche), autres projets */
+
+.home-hero {
+  padding-block: clamp(2rem, 4.5vw, 3.5rem) clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.home-hero__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 2rem clamp(2rem, 5vw, 4rem);
+  align-items: end;
+}
+
+.home-hero__name {
+  margin-bottom: 1.25rem;
+  font-size: var(--step-display);
+  font-variation-settings: "wdth" var(--wdth-widest);
+  font-weight: 900;
+  line-height: 0.86;
+  letter-spacing: -0.04em;
+}
+
+.home-hero__name span {
+  display: block;
+}
+
+.home-hero__statement {
+  max-width: 46ch;
+  margin: 0;
+  font-size: clamp(1.15rem, 1.8vw, 1.45rem);
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.home-hero__portrait {
+  width: clamp(9rem, 19vw, 15rem);
+  margin: 0;
+}
+
+.home-hero__portrait img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: 50% 20%;
+  border-radius: var(--radius-sm);
+}
+
+/* Les deux portes */
+.doors {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(0.75rem, 1.5vw, 1.25rem);
+  padding-bottom: clamp(3rem, 6vw, 5rem);
+}
+
+.door {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: clamp(19rem, 34vw, 24rem);
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+  border-radius: var(--radius-md);
+  text-decoration: none;
+  overflow: hidden;
+  transition: transform 0.35s var(--ease-out), box-shadow 0.35s var(--ease-out);
+}
+
+.door--consulting {
+  background: var(--color-ink);
+  color: var(--color-glass);
+}
+
+.door--research {
+  background: var(--color-eosin-wash);
+  color: var(--color-ink);
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--color-eosin) 35%, transparent);
+}
+
+.door:hover {
+  color: inherit;
+  transform: translateY(-4px);
+  box-shadow: 0 28px 50px -28px rgba(29, 26, 69, 0.55);
+}
+
+.door--consulting:hover {
+  color: var(--color-glass);
+}
+
+.door--research:hover {
+  box-shadow: inset 0 0 0 1.5px var(--color-eosin), 0 28px 50px -28px rgba(158, 43, 85, 0.45);
+}
+
+.door__for {
+  margin: 0 0 0.5rem;
+  font-size: var(--step--1);
+  opacity: 0.75;
+}
+
+/* Le mot de la porte s'élargit au survol : l'axe de largeur devient un geste */
+.door__name {
+  display: block;
+  margin-bottom: 1rem;
+  font-size: clamp(2.8rem, 6.2vw, 5.2rem);
+  font-variation-settings: "wdth" var(--wdth-normal);
+  font-weight: 900;
+  line-height: 0.9;
+  letter-spacing: -0.035em;
+  transition: font-variation-settings 0.5s var(--ease-out);
+}
+
+.door--consulting .door__name {
+  view-transition-name: door-consulting;
+}
+
+.door--research .door__name {
+  view-transition-name: door-research;
+  color: var(--color-eosin-deep);
+}
+
+.door:hover .door__name,
+.door:focus-visible .door__name {
+  font-variation-settings: "wdth" var(--wdth-widest);
+}
+
+.door__pitch {
+  max-width: 36ch;
+  margin-bottom: 1.5rem;
+  font-size: var(--step-1);
+  line-height: 1.35;
+}
+
+.door__inside {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: auto 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--step--1);
+}
+
+.door__inside li {
+  padding: 0.3rem 0.8rem;
+  border: 1px solid color-mix(in srgb, currentColor 30%, transparent);
+  border-radius: var(--radius-pill);
+}
+
+.door__cue {
+  display: inline-block;
+  margin-top: 1.5rem;
+  font-weight: 700;
+  border-bottom: 2px solid currentColor;
+  align-self: flex-start;
+}
+
+/* Autres projets */
+.elsewhere__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: var(--rule-strong);
+}
+
+.elsewhere__link {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 1.5rem 1.5rem 1.5rem 0;
+  text-decoration: none;
+  transition: background 0.25s;
+}
+
+.elsewhere__item + .elsewhere__item .elsewhere__link {
+  padding-left: 1.5rem;
+  border-left: var(--rule-soft);
+}
+
+.elsewhere__link:hover {
+  color: var(--color-ink);
+  background: linear-gradient(180deg, var(--color-hema-wash), transparent 85%);
+}
+
+.elsewhere__role {
+  margin: 0 0 0.35rem;
+  font-size: var(--step--1);
+  color: var(--color-ink-muted);
+}
+
+.elsewhere__name {
+  margin-bottom: 0.6rem;
+  font-size: var(--step-1);
+  font-variation-settings: "wdth" 112;
+  font-weight: 800;
+}
+
+.elsewhere__desc {
+  margin: 0 0 1rem;
+  font-size: 0.95rem;
+  color: var(--color-ink-muted);
+}
+
+.elsewhere__url {
+  margin-top: auto;
+  font-size: var(--step--1);
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.elsewhere__grid {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* En bref */
+.brief {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  gap: 2rem clamp(2rem, 6vw, 5rem);
+  align-items: start;
+}
+
+.brief__text h2 {
+  margin-bottom: 1.25rem;
+}
+
+.brief__text p {
+  color: var(--color-ink-muted);
+}
+
+.brief__text .lede {
+  color: var(--color-ink);
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: var(--rule-strong);
+}
+
+.facts__item {
+  padding: 1.25rem 1.25rem 1.25rem 0;
+  border-bottom: var(--rule-soft);
+}
+
+.facts__item:nth-child(even) {
+  padding-left: 1.25rem;
+  border-left: var(--rule-soft);
+}
+
+.facts__figure {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-size: clamp(1.8rem, 3vw, 2.4rem);
+  line-height: 1;
+}
+
+.facts__label {
+  font-size: var(--step--1);
+  line-height: 1.35;
+  color: var(--color-ink-muted);
+}
+
+@media (max-width: 960px) {
+  .doors,
+  .brief {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .door {
+    min-height: 0;
+  }
+
+  .elsewhere__grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .elsewhere__item:nth-child(3) .elsewhere__link {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .elsewhere__item:nth-child(n + 3) {
+    border-top: var(--rule-soft);
+  }
+}
+
+@media (max-width: 600px) {
+  .home-hero__grid {
+    grid-template-columns: 1fr auto;
+    align-items: start;
+  }
+
+  .home-hero__portrait {
+    width: 6.5rem;
+  }
+
+  .home-hero__name {
+    font-size: clamp(2.6rem, 13vw, 3.6rem);
+  }
+
+  .home-hero__statement {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .door,
+  .door__name {
+    transition: none;
+  }
+
+  .door:hover {
+    transform: none;
+  }
+}
