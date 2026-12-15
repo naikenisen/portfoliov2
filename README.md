@@ -60,7 +60,7 @@ de navigation se fait dans les trois.
 - **Ajouter une publication** (`research/index.html`) : copier un `<li class="pub">`, renseigner
   `data-categories` (`article`, `manuscrit`, `orale`, `poster`, `these`), puis mettre à jour
   les compteurs des boutons de filtre et ceux de l'accueil.
-- **Modifier le test** : questions et prestations associées dans `QUESTIONS`
+- **Modifier le test** : questions et options de conseil associées dans `QUESTIONS`
   (`assets/js/readiness-test.js`) ; les noms des boutons radio du HTML doivent correspondre aux clés.
 
 ## Publier

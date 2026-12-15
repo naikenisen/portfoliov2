@@ -1,44 +1,198 @@
-/* Page Conseil : résultats, test, démarche, options, références, compléments, questions */
+/* Page Conseil : enjeux, valeur, rôle, démarche et options, test, références, compléments, questions */
 
-/* Résultats pour le client */
-.outcomes {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0 2.5rem;
+/* Numéro à deux chiffres, commun aux enjeux et à la valeur */
+.risk::before,
+.value::before {
+  font-variation-settings: "wdth" var(--wdth-narrow);
+  font-weight: 700;
+  font-feature-settings: "tnum" 1;
+  color: var(--color-ink-muted);
+}
+
+/* Enjeux : cinq risques, chacun avec sa conséquence */
+.risks {
   margin: 0;
   padding: 0;
   list-style: none;
   border-top: var(--rule-strong);
+  counter-reset: risk;
 }
 
-.outcome {
-  padding: 1.25rem 0 1.25rem 1.5rem;
+.risk {
+  display: grid;
+  grid-template-columns: 2.75rem minmax(0, 1fr) minmax(0, 1.3fr);
+  gap: 0.2rem 1.5rem;
+  align-items: baseline;
+  padding-block: 1.1rem;
   border-bottom: var(--rule-soft);
-  position: relative;
+  counter-increment: risk;
 }
 
-.outcome::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 1.65rem;
-  width: 0.6rem;
-  height: 0.6rem;
-  border-radius: 50%;
-  background: var(--color-ink);
+.risk::before {
+  content: counter(risk, decimal-leading-zero);
 }
 
-.outcome b {
-  display: block;
-  margin-bottom: 0.25rem;
-  font-size: var(--step-0);
+.risk__name {
   font-weight: 700;
   line-height: 1.35;
 }
 
-.outcome span {
+.risk__effect {
+  color: var(--color-ink-muted);
+}
+
+.risks__priority {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  max-width: none;
+  margin: 2rem 0 0;
+  padding: 1.25rem clamp(1.25rem, 3vw, 1.75rem);
+  border-radius: var(--radius-md);
+  background: var(--color-ink);
+  color: var(--color-glass);
+}
+
+.risks__priority b {
+  max-width: 42ch;
+  font-size: var(--step-1);
+  font-variation-settings: "wdth" 105;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.risks__priority a {
+  flex: none;
+  padding: 0.6rem 1.1rem;
+  border: 1.5px solid currentColor;
+  border-radius: var(--radius-pill);
+  font-size: var(--step--1);
+  font-weight: 650;
+  text-decoration: none;
+  transition: background 0.15s, color 0.15s;
+}
+
+.risks__priority a:hover {
+  background: var(--color-glass);
+  color: var(--color-ink);
+}
+
+/* Proposition de valeur : quatre bénéfices, chacun avec son résultat pour le client */
+.values {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: value;
+}
+
+.value {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(1.25rem, 2.5vw, 1.75rem);
+  border-left: 4px solid var(--accent);
+  border-radius: var(--radius-sm);
+  background: var(--color-paper);
+  counter-increment: value;
+}
+
+.value::before {
+  content: counter(value, decimal-leading-zero);
+  margin-bottom: 0.75rem;
+}
+
+.value h3 {
+  margin-bottom: 0.5rem;
+}
+
+.value p {
+  margin: 0 0 1.25rem;
   font-size: 0.95rem;
   color: var(--color-ink-muted);
+}
+
+.value .value__result {
+  margin: auto 0 0;
+  padding-top: 0.9rem;
+  border-top: var(--rule-soft);
+  font-size: var(--step-0);
+  font-weight: 650;
+  line-height: 1.4;
+  color: var(--color-ink);
+}
+
+/* Rôle : ce que le conseil couvre, ce qui revient à l'équipe du client */
+.role {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 1rem;
+}
+
+.role__panel {
+  padding: clamp(1.5rem, 3vw, 2rem);
+  border-radius: var(--radius-md);
+}
+
+.role__panel h3 {
+  margin-bottom: 1rem;
+}
+
+.role__panel--mine {
+  background: var(--color-ink);
+  color: var(--color-glass);
+}
+
+/* Pointillés : hors du périmètre de la mission */
+.role__panel--theirs {
+  border: 1.5px dashed color-mix(in srgb, var(--color-ink) 35%, transparent);
+}
+
+.role__panel--theirs p {
+  margin: 0;
+  color: var(--color-ink-muted);
+}
+
+.role__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid color-mix(in srgb, var(--color-glass) 30%, transparent);
+}
+
+.role__list li {
+  padding-block: 0.7rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--color-glass) 18%, transparent);
+  color: color-mix(in srgb, var(--color-glass) 88%, transparent);
+}
+
+.role__list li:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.role__list b {
+  font-weight: 650;
+  color: var(--color-glass);
+}
+
+.role__price {
+  max-width: 52ch;
+  margin: 2.25rem 0 0;
+  color: var(--color-ink-muted);
+}
+
+.role__price b {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-size: var(--step-1);
+  font-variation-settings: "wdth" 105;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--color-ink);
 }
 
 /* Test de maturité */
@@ -246,119 +400,24 @@
   color: var(--color-ink-muted);
 }
 
-/* Bifurcation GO / NO GO */
-.decision-path {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.3fr);
-  align-items: stretch;
-}
-
-.decision-path h3 {
-  margin: 0 0 1rem;
-}
-
-.steps {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.steps li {
-  display: grid;
-  grid-template-columns: 2rem 1fr;
-  gap: 0.25rem;
-  padding: 0.75rem 0;
-  border-top: var(--rule-soft);
-}
-
-.steps li:last-child {
-  border-bottom: var(--rule-soft);
-}
-
-.steps__n {
-  color: var(--color-ink-muted);
-}
-
-.steps b {
-  display: block;
-  font-weight: 700;
-}
-
-.steps small {
-  font-size: var(--step--1);
-  color: var(--color-ink-muted);
-}
-
-.gate {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding-inline: clamp(1rem, 2.5vw, 2.5rem);
-}
-
-.gate__line {
-  position: absolute;
-  top: 50%;
-  left: 0;
-  right: 0;
-  height: 1.5px;
-  background: var(--color-ink);
-}
-
-.gate__mark {
-  position: relative;
-  padding: 0.9rem 1.1rem;
-  border: var(--rule-strong);
-  border-radius: var(--radius-pill);
-  background: var(--color-glass);
-  text-align: center;
-  font-variation-settings: "wdth" 110;
-  font-weight: 900;
-  line-height: 1.05;
-}
-
-.gate__no {
-  color: var(--color-eosin);
-}
-
-.gate__mark small {
-  display: block;
-  margin-top: 0.3rem;
-  font-size: 0.75rem;
-  font-variation-settings: "wdth" 90;
-  font-weight: 500;
-  color: var(--color-ink-muted);
-}
-
-.branches {
-  display: grid;
-  gap: 1.5rem;
-}
-
-.branch {
-  padding-left: 1.25rem;
-  border-left: var(--rule-strong);
-}
-
-.branch--nogo {
-  border-left-color: var(--color-eosin);
-}
-
-.branch--nogo h3 {
-  color: var(--color-eosin);
-}
-
-.decision-path__note {
-  max-width: 44ch;
-  margin-top: 2.25rem;
-  font-size: var(--step-1);
-  font-variation-settings: "wdth" 105;
-  font-weight: 600;
-  line-height: 1.35;
-}
-
 /* Options : un tableau où chaque option inclut la précédente */
+.options-head {
+  margin-bottom: 1.5rem;
+}
+
+.options-head h3 {
+  margin-bottom: 0.5rem;
+  font-size: var(--step-2);
+  font-variation-settings: "wdth" var(--wdth-wide);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.options-head p {
+  margin: 0;
+  color: var(--color-ink-muted);
+}
+
 .options-table-wrap {
   overflow-x: auto;
 }
@@ -433,6 +492,25 @@
   text-align: center;
 }
 
+/* Jalon de décision entre le cadrage et la suite : l'option Décider s'arrête ici */
+.options-table__gate td {
+  padding-block: 0.7rem;
+  border-bottom: var(--rule-strong);
+  background: var(--accent-wash);
+  text-align: left;
+  font-size: var(--step--1);
+}
+
+.options-table__gate b {
+  margin-right: 0.6rem;
+  font-variation-settings: "wdth" 110;
+  font-weight: 900;
+}
+
+.options-table__nogo {
+  color: var(--color-eosin);
+}
+
 /* Pastille pleine = inclus, cercle vide = non inclus */
 .included,
 .excluded {
@@ -463,9 +541,12 @@
 }
 
 .options-note {
-  max-width: 64ch;
-  margin-top: 1.5rem;
-  color: var(--color-ink-muted);
+  max-width: 44ch;
+  margin-top: 2.25rem;
+  font-size: var(--step-1);
+  font-variation-settings: "wdth" 105;
+  font-weight: 600;
+  line-height: 1.35;
 }
 
 /* Pourquoi moi */
@@ -657,7 +738,8 @@
 }
 
 @media (max-width: 960px) {
-  .outcomes,
+  .values,
+  .role,
   .readiness,
   .extras,
   .reasons {
@@ -672,27 +754,20 @@
     position: static;
   }
 
-  .decision-path {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .gate {
-    justify-content: flex-start;
-    padding: 1.25rem 0;
-  }
-
-  .gate__line {
-    top: 0;
-    bottom: 0;
-    left: 1.6rem;
-    right: auto;
-    width: 1.5px;
-    height: auto;
-  }
-
   .mission {
     grid-template-columns: minmax(0, 1fr);
     gap: 0.4rem;
+  }
+}
+
+@media (max-width: 700px) {
+  /* La conséquence passe sous le risque, alignée sur son nom */
+  .risk {
+    grid-template-columns: 2.25rem minmax(0, 1fr);
+  }
+
+  .risk__effect {
+    grid-column: 2;
   }
 }
 
@@ -700,9 +775,7 @@
   .process {
     grid-template-columns: minmax(0, 1fr);
   }
-}
 
-@media (max-width: 600px) {
   .options-table {
     min-width: 32rem;
   }

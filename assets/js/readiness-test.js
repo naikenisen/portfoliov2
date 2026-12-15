@@ -1,6 +1,6 @@
 /**
  * Test « Votre projet est-il prêt ? » : cinq questions, un verdict GO / À instruire / NO GO,
- * et les prestations qui répondent aux points faibles.
+ * et, pour chaque point faible, la décision à éclairer et l'option de conseil qui la couvre.
  *
  * Balisage attendu dans `root` ([data-readiness]) :
  *   - un formulaire [data-readiness-form] avec un groupe radio par clé de QUESTIONS ;
@@ -10,11 +10,11 @@
  */
 
 const QUESTIONS = {
-  besoin: { label: 'Besoin', fix: ['Définition du besoin', 'Cadrage et faisabilité, phase 1'] },
-  donnees: { label: 'Données', fix: ['Analyse des données', 'Cadrage et faisabilité, phase 2'] },
-  techno: { label: 'Choix avec ou sans IA', fix: ['Méthodes et solutions', 'Conception technologique, phase 3'] },
-  infra: { label: 'Coûts et infrastructure', fix: ['Dimensionnement et hébergement', 'Conception technologique, phase 4'] },
-  equipe: { label: 'Compétences', fix: ['Équipe et compétences', 'Préparation de la mise en œuvre, phase 5'] },
+  besoin: { label: 'Besoin', fix: ['Clarifier ce que doit apporter le projet', 'Option Décider'] },
+  donnees: { label: 'Données', fix: ['Vérifier ce que vos données permettent', 'Option Décider'] },
+  techno: { label: 'Choix avec ou sans IA', fix: ['Choisir la solution, avec ou sans IA', 'Option Concevoir'] },
+  infra: { label: 'Coûts et infrastructure', fix: ['Chiffrer l’investissement', 'Option Concevoir'] },
+  equipe: { label: 'Compétences', fix: ['Définir les profils à recruter', 'Option Préparer'] },
 };
 
 const KEYS = Object.keys(QUESTIONS);
@@ -25,8 +25,8 @@ const BLOCKING = ['besoin', 'donnees'];
 const ANSWER_TEXT = { oui: 'oui', incertain: 'pas sûr', non: 'non' };
 
 const GO_NEXT_STEPS = [
-  ['Méthodes et solutions', 'Conception technologique, phase 3'],
-  ['Évaluation de la robustesse', 'Préparation de la mise en œuvre, phase 6'],
+  ['Choisir la solution, avec ou sans IA', 'Option Concevoir'],
+  ['Savoir vérifier la fiabilité de la solution', 'Option Préparer'],
 ];
 
 const PENDING = {
@@ -44,7 +44,7 @@ export function evaluate(answers) {
     return {
       state: 'nogo',
       word: 'NO GO',
-      text: 'Pour l’instant. Sans besoin formulé ou sans données exploitables, un modèle ne produira rien d’utilisable. Commencez par le cadrage : c’est là que se décide l’investissement.',
+      text: 'Pour l’instant. Sans besoin formulé ou sans données exploitables, un modèle ne produira rien d’utilisable. Commencez par clarifier le besoin et vérifier vos données : c’est là que se décide l’investissement.',
       reco: BLOCKING.filter((key) => answers[key] !== 'oui').map((key) => QUESTIONS[key].fix),
     };
   }
@@ -53,7 +53,7 @@ export function evaluate(answers) {
     return {
       state: 'go',
       word: 'GO',
-      text: 'Les fondations sont là. L’enjeu devient de choisir une approche proportionnée et de tester la robustesse des modèles avant la mise en production.',
+      text: 'Les fondations sont là. Reste à choisir une solution proportionnée, et à savoir vérifier sa fiabilité avant de la mettre en service.',
       reco: GO_NEXT_STEPS,
     };
   }
