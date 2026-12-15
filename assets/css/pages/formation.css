@@ -402,6 +402,11 @@
   .slides {
     grid-template-columns: minmax(0, 1fr);
   }
+
+  /* Le verbe passe au-dessus de sa phrase quand la colonne devient trop étroite */
+  .skill {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 @media (max-width: 960px) {
@@ -415,10 +420,6 @@
     top: -0.9rem;
     left: 50%;
     transform: translate(-50%, -25%) rotate(135deg);
-  }
-
-  .skill {
-    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -442,6 +443,17 @@
 
   .trainer {
     grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 400px) {
+  .slide {
+    grid-template-columns: 2.5rem minmax(0, 1fr);
+  }
+
+  .slide__body h3 {
+    hyphens: auto;
+    overflow-wrap: break-word;
   }
 }
 

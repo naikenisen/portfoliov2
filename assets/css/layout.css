@@ -273,7 +273,7 @@
 
 .contact-band__title {
   margin-bottom: 1.25rem;
-  font-size: clamp(2.4rem, 5.5vw, 4.4rem);
+  font-size: clamp(2rem, 5.5vw, 4.4rem);
   font-variation-settings: "wdth" var(--wdth-widest);
   font-weight: 900;
   letter-spacing: -0.03em;
@@ -393,5 +393,18 @@
 
   .site-header__brand {
     font-size: 0.86rem;
+  }
+}
+
+@media (max-width: 340px) {
+  .site-nav {
+    gap: 0.5rem;
+  }
+}
+
+/* « Recherche » et « Formation » doivent tenir sur une ligne sur les plus petits écrans */
+@media (max-width: 400px) {
+  .page-hero__name {
+    font-size: 12vw;
   }
 }

@@ -32,6 +32,11 @@
   line-height: 1.4;
 }
 
+/* Les preuves d'autorité, juste sous la promesse */
+.home-hero__proof {
+  margin-top: 1.25rem;
+}
+
 .home-hero__portrait {
   width: clamp(9rem, 19vw, 15rem);
   margin: 0;
@@ -171,7 +176,7 @@
 /* Autres projets */
 .elsewhere__grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   border-top: var(--rule-strong);
 }
 
@@ -249,7 +254,7 @@
 
 .facts {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   margin: 0;
   padding: 0;
   list-style: none;
@@ -261,7 +266,7 @@
   border-bottom: var(--rule-soft);
 }
 
-.facts__item:nth-child(even) {
+.facts__item + .facts__item {
   padding-left: 1.25rem;
   border-left: var(--rule-soft);
 }
@@ -289,23 +294,29 @@
     min-height: 0;
   }
 
+  /* Les projets s'empilent : un filet horizontal remplace le filet vertical */
   .elsewhere__grid {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
-  .elsewhere__item:nth-child(3) .elsewhere__link {
+  .elsewhere__link {
+    padding-right: 0;
+  }
+
+  .elsewhere__item + .elsewhere__item .elsewhere__link {
     padding-left: 0;
     border-left: 0;
   }
 
-  .elsewhere__item:nth-child(n + 3) {
+  .elsewhere__item + .elsewhere__item {
     border-top: var(--rule-soft);
   }
 }
 
 @media (max-width: 600px) {
   .home-hero__grid {
-    grid-template-columns: 1fr auto;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 1.25rem;
     align-items: start;
   }
 
@@ -313,12 +324,45 @@
     width: 6.5rem;
   }
 
-  .home-hero__name {
-    font-size: clamp(2.6rem, 13vw, 3.6rem);
+  /* Le nom et la photo côte à côte, puis la phrase et les preuves sur toute la largeur */
+  .home-hero__grid {
+    row-gap: 1.25rem;
   }
 
-  .home-hero__statement {
+  .home-hero__text {
+    display: contents;
+  }
+
+  .home-hero__portrait {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .home-hero__name {
+    margin-bottom: 0;
+    font-size: clamp(2rem, 10vw, 3.6rem);
+  }
+
+  .home-hero__statement,
+  .home-hero__proof {
     grid-column: 1 / -1;
+  }
+
+  .home-hero__proof {
+    margin-top: 0;
+  }
+}
+
+/* Trois chiffres trop serrés côte à côte : ils s'empilent */
+@media (max-width: 480px) {
+  .facts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .facts__item,
+  .facts__item + .facts__item {
+    padding-inline: 0;
+    border-left: 0;
   }
 }
 

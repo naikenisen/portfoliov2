@@ -61,7 +61,7 @@ h5 {
 }
 
 h2 {
-  font-size: clamp(2rem, 4.2vw, var(--step-3));
+  font-size: clamp(1.75rem, 3.6vw, var(--step-3));
   font-variation-settings: "wdth" 118;
 }
 
