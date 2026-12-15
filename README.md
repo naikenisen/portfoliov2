@@ -16,7 +16,7 @@ python3 -m http.server 8000
 ## Structure
 
 ```
-index.html                     Accueil : identité, accès au conseil, à la formation et à la recherche, autres projets
+index.html                     Accueil : identité, accès au conseil, à la formation et à la recherche, engagements
 consulting/index.html          isennaiken.fr/consulting : offre de conseil
 formation/index.html           isennaiken.fr/formation : formations et sensibilisations
 research/index.html            isennaiken.fr/research : publications et recherche
@@ -61,7 +61,7 @@ de navigation se fait dans les quatre.
 
 - **Ajouter une publication** (`research/index.html`) : copier un `<li class="pub">`, renseigner
   `data-categories` (`article`, `manuscrit`, `orale`, `poster`, `these`), puis mettre à jour
-  les compteurs des boutons de filtre et ceux de l'accueil.
+  les compteurs des boutons de filtre.
 - **Ajouter un module de formation** (`formation/index.html`) : copier un `<li class="slide">` ;
   la variante fixe la couleur selon le public (`slide--all` safran, `slide--leaders` encre,
   `slide--academic` éosine). Ajouter aussi le module au catalogue JSON-LD de la page et mettre
