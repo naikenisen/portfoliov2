@@ -25,6 +25,7 @@
 }
 
 .site-header__brand {
+  white-space: nowrap;
   font-size: 1.05rem;
   font-weight: 800;
   font-variation-settings: "wdth" 120;
@@ -65,6 +66,10 @@
   background: var(--color-eosin);
 }
 
+.site-nav__link--formation::before {
+  background: var(--color-saffron);
+}
+
 .site-nav__link::after {
   content: "";
   position: absolute;
@@ -86,6 +91,11 @@
 .site-nav__link--research:hover,
 .site-nav__link--research[aria-current="page"] {
   color: var(--color-eosin-deep);
+}
+
+.site-nav__link--formation:hover,
+.site-nav__link--formation[aria-current="page"] {
+  color: var(--color-saffron-deep);
 }
 
 /* Barre de lecture : avance avec le défilement, dans la couleur de la rubrique */
@@ -132,6 +142,10 @@
 
 [data-section="research"] .page-hero__name {
   view-transition-name: door-research;
+}
+
+[data-section="formation"] .page-hero__name {
+  view-transition-name: door-formation;
 }
 
 .page-hero__title {
@@ -350,5 +364,34 @@
 @media (max-width: 520px) {
   .site-nav .btn {
     display: none;
+  }
+
+  /* Trois rubriques à loger à côté du nom : on retire les pastilles et on resserre */
+  .site-nav {
+    gap: 0.85rem;
+    font-size: 0.8rem;
+  }
+
+  .site-nav__link::before {
+    display: none;
+  }
+
+  .site-header__brand {
+    font-size: 0.95rem;
+  }
+}
+
+@media (max-width: 400px) {
+  .site-header__inner {
+    gap: 0.75rem;
+  }
+
+  .site-nav {
+    gap: 0.65rem;
+    font-size: 0.74rem;
+  }
+
+  .site-header__brand {
+    font-size: 0.86rem;
   }
 }

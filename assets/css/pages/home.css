@@ -1,4 +1,4 @@
-/* Accueil : identité, deux portes (conseil, recherche), autres projets */
+/* Accueil : identité, trois portes (conseil, formation, recherche), autres projets */
 
 .home-hero {
   padding-block: clamp(2rem, 4.5vw, 3.5rem) clamp(1.5rem, 3vw, 2.5rem);
@@ -45,10 +45,10 @@
   border-radius: var(--radius-sm);
 }
 
-/* Les deux portes */
+/* Les trois portes */
 .doors {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(0.75rem, 1.5vw, 1.25rem);
   padding-bottom: clamp(3rem, 6vw, 5rem);
 }
@@ -90,6 +90,16 @@
   box-shadow: inset 0 0 0 1.5px var(--color-eosin), 0 28px 50px -28px rgba(158, 43, 85, 0.45);
 }
 
+.door--formation {
+  background: var(--color-saffron-wash);
+  color: var(--color-ink);
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--color-saffron) 40%, transparent);
+}
+
+.door--formation:hover {
+  box-shadow: inset 0 0 0 1.5px var(--color-saffron), 0 28px 50px -28px rgba(140, 90, 12, 0.45);
+}
+
 .door__for {
   margin: 0 0 0.5rem;
   font-size: var(--step--1);
@@ -100,7 +110,7 @@
 .door__name {
   display: block;
   margin-bottom: 1rem;
-  font-size: clamp(2.8rem, 6.2vw, 5.2rem);
+  font-size: clamp(2.4rem, 3.9vw, 3.4rem);
   font-variation-settings: "wdth" var(--wdth-normal);
   font-weight: 900;
   line-height: 0.9;
@@ -115,6 +125,11 @@
 .door--research .door__name {
   view-transition-name: door-research;
   color: var(--color-eosin-deep);
+}
+
+.door--formation .door__name {
+  view-transition-name: door-formation;
+  color: var(--color-saffron-deep);
 }
 
 .door:hover .door__name,

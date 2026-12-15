@@ -1,4 +1,4 @@
-/* Page Conseil : enjeux, valeur, rôle, démarche et options, test, références, compléments, questions */
+/* Page Conseil : enjeux, valeur, étapes, démarche, références */
 
 /* Numéro à deux chiffres, commun aux enjeux et à la valeur */
 .risk::before,
@@ -79,10 +79,11 @@
   color: var(--color-ink);
 }
 
-/* Proposition de valeur : quatre bénéfices, chacun avec son résultat pour le client */
+/* Proposition de valeur : chaque bénéfice avec son résultat pour le client */
+/* Sous-grille : numéro, titre, texte et résultat s'alignent d'une carte à l'autre */
 .values {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1rem;
   margin: 0;
   padding: 0;
@@ -91,8 +92,10 @@
 }
 
 .value {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-row: span 4;
+  grid-template-rows: subgrid;
+  row-gap: 0;
   padding: clamp(1.25rem, 2.5vw, 1.75rem);
   border-left: 4px solid var(--accent);
   border-radius: var(--radius-sm);
@@ -116,7 +119,7 @@
 }
 
 .value .value__result {
-  margin: auto 0 0;
+  margin: 0;
   padding-top: 0.9rem;
   border-top: var(--rule-soft);
   font-size: var(--step-0);
@@ -125,240 +128,133 @@
   color: var(--color-ink);
 }
 
-/* Rôle : ce que le conseil couvre, ce qui revient à l'équipe du client */
-.role {
+/*
+ * Étapes : une ligne relie les trois étapes de conseil (trait plein),
+ * puis passe en pointillés vers la réalisation, qui revient au client.
+ */
+.stages {
+  --stage-gap: 1.5rem;
+  --line-y: 0.55rem;
   display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
-  gap: 1rem;
-}
-
-.role__panel {
-  padding: clamp(1.5rem, 3vw, 2rem);
-  border-radius: var(--radius-md);
-}
-
-.role__panel h3 {
-  margin-bottom: 1rem;
-}
-
-.role__panel--mine {
-  background: var(--color-ink);
-  color: var(--color-glass);
-}
-
-/* Pointillés : hors du périmètre de la mission */
-.role__panel--theirs {
-  border: 1.5px dashed color-mix(in srgb, var(--color-ink) 35%, transparent);
-}
-
-.role__panel--theirs p {
-  margin: 0;
-  color: var(--color-ink-muted);
-}
-
-.role__list {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  border-top: 1px solid color-mix(in srgb, var(--color-glass) 30%, transparent);
-}
-
-.role__list li {
-  padding-block: 0.7rem;
-  border-bottom: 1px solid color-mix(in srgb, var(--color-glass) 18%, transparent);
-  color: color-mix(in srgb, var(--color-glass) 88%, transparent);
-}
-
-.role__list li:last-child {
-  border-bottom: 0;
-  padding-bottom: 0;
-}
-
-.role__list b {
-  font-weight: 650;
-  color: var(--color-glass);
-}
-
-.role__price {
-  max-width: 52ch;
-  margin: 2.25rem 0 0;
-  color: var(--color-ink-muted);
-}
-
-.role__price b {
-  display: block;
-  margin-bottom: 0.4rem;
-  font-size: var(--step-1);
-  font-variation-settings: "wdth" 105;
-  font-weight: 700;
-  line-height: 1.3;
-  color: var(--color-ink);
-}
-
-/* Test de maturité */
-.readiness {
-  display: grid;
-  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
-  gap: clamp(1.5rem, 4vw, 3.5rem);
-  align-items: start;
-}
-
-.readiness__questions {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0 var(--stage-gap);
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.question {
-  padding-block: 1.2rem;
-  border-top: var(--rule-soft);
+.stage {
+  position: relative;
+  display: grid;
+  grid-row: span 4;
+  grid-template-rows: subgrid;
+  row-gap: 0;
+  padding-top: 2.25rem;
 }
 
-.question:last-child {
-  border-bottom: var(--rule-soft);
-}
-
-.question fieldset {
-  min-width: 0;
-  margin: 0;
-  padding: 0;
-  border: 0;
-}
-
-.question legend {
-  margin-bottom: 0.35rem;
-  padding: 0;
-  font-weight: 700;
-  line-height: 1.35;
-}
-
-.question__hint {
-  margin: 0 0 0.8rem;
-  font-size: var(--step--1);
-  color: var(--color-ink-muted);
-}
-
-.choices {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-}
-
-.choice input {
+/* Segment de ligne vers l'étape suivante */
+.stage::before {
+  content: "";
   position: absolute;
-  opacity: 0;
-  pointer-events: none;
-}
-
-.choice span {
-  display: inline-block;
-  padding: 0.45rem 1rem;
-  border: 1.5px solid var(--color-rule);
-  border-radius: var(--radius-pill);
-  font-size: var(--step--1);
-  font-weight: 600;
-  cursor: pointer;
-  transition: border-color 0.15s, background 0.15s, color 0.15s;
-}
-
-.choice span:hover {
-  border-color: var(--color-ink);
-}
-
-.choice input:focus-visible + span {
-  outline: 2px solid var(--color-eosin);
-  outline-offset: 2px;
-}
-
-.choice input[value="oui"]:checked + span {
+  top: var(--line-y);
+  left: 0;
+  right: calc(-1 * var(--stage-gap));
+  height: 2px;
   background: var(--color-ink);
-  border-color: var(--color-ink);
-  color: var(--color-glass);
 }
 
-.choice input[value="incertain"]:checked + span {
-  background: var(--color-hema-wash);
-  border-color: var(--color-ink-muted);
+/* Passage de relais : du conseil à la réalisation */
+.stage:nth-last-child(2)::before {
+  background: repeating-linear-gradient(90deg, var(--color-ink-muted) 0 6px, transparent 6px 12px);
 }
 
-.choice input[value="non"]:checked + span {
-  background: var(--color-eosin);
-  border-color: var(--color-eosin);
-  color: #fff;
+.stage:last-child::before {
+  display: none;
 }
 
-.verdict {
-  position: sticky;
-  top: calc(var(--header-height) + 2rem);
-  padding: clamp(1.5rem, 3vw, 2rem);
-  border: var(--rule-strong);
-  border-radius: var(--radius-sm);
-  background: var(--color-paper);
+/* Jalon de l'étape */
+.stage::after {
+  content: "";
+  position: absolute;
+  top: calc(var(--line-y) - 0.4rem + 1px);
+  left: 0;
+  width: 0.8rem;
+  height: 0.8rem;
+  border-radius: 50%;
+  background: var(--color-ink);
 }
 
-.verdict[data-state="go"] {
-  background: var(--color-hema-wash);
+.stage--theirs::after {
+  border: 2px solid var(--color-ink-muted);
+  background: var(--color-glass);
 }
 
-.verdict[data-state="nogo"] {
-  background: var(--color-eosin-wash);
-  border-color: var(--color-eosin);
-}
-
-.verdict__progress {
-  margin: 0 0 1rem;
-  font-size: var(--step--1);
-  color: var(--color-ink-muted);
-}
-
-/* Le mot du verdict s'élargit en se résolvant */
-.verdict__word {
-  display: block;
-  margin-bottom: 1.25rem;
-  font-size: clamp(2.6rem, 5vw, 4.2rem);
-  font-variation-settings: "wdth" var(--wdth-widest);
+/* Le jalon GO / NO GO, posé sur la ligne entre Décider et Concevoir */
+.stage__gate {
+  position: absolute;
+  z-index: 1;
+  top: calc(var(--line-y) + 1px);
+  right: calc(-0.5 * var(--stage-gap));
+  padding: 0.15rem 0.55rem;
+  border: 1.5px solid var(--color-ink);
+  border-radius: var(--radius-pill);
+  background: var(--color-glass);
+  font-size: 0.72rem;
+  font-variation-settings: "wdth" 110;
   font-weight: 900;
-  line-height: 0.9;
-  letter-spacing: -0.03em;
-  color: var(--color-ink);
-  transition: font-variation-settings 0.6s var(--ease-out), color 0.3s;
+  white-space: nowrap;
+  transform: translate(50%, -50%);
 }
 
-.verdict[data-state="pending"] .verdict__word {
-  font-variation-settings: "wdth" var(--wdth-narrowest);
-  color: var(--color-rule);
-}
-
-.verdict[data-state="nogo"] .verdict__word {
+.stage__gate span {
   color: var(--color-eosin);
 }
 
-.verdict__word.is-resolving {
-  font-variation-settings: "wdth" var(--wdth-narrowest);
-  transition: none;
-}
-
-.verdict__reco {
-  margin: 0 0 1.5rem;
-  padding: 0;
-  list-style: none;
+.stage__where {
+  margin: 0 0 0.6rem;
   font-size: var(--step--1);
-}
-
-.verdict__reco li {
-  padding: 0.55rem 0;
-  border-top: 1px solid color-mix(in srgb, var(--color-ink) 18%, transparent);
-}
-
-.verdict__reco b {
-  display: block;
-  font-weight: 700;
-}
-
-.verdict__note {
-  margin: 1rem 0 0;
-  font-size: 0.8rem;
+  line-height: 1.45;
   color: var(--color-ink-muted);
+}
+
+.stage__name {
+  margin-bottom: 0.4rem;
+  font-size: var(--step-2);
+  font-variation-settings: "wdth" var(--wdth-wide);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.stage__question {
+  margin: 0 0 1rem;
+  font-weight: 650;
+  line-height: 1.35;
+}
+
+.stage__result {
+  margin: 0;
+  padding-top: 0.9rem;
+  border-top: var(--rule-soft);
+  font-size: 0.95rem;
+  color: var(--color-ink-muted);
+}
+
+.stage--theirs .stage__name,
+.stage--theirs .stage__question {
+  color: var(--color-ink-muted);
+}
+
+.stage--theirs .stage__result {
+  border-top-style: dashed;
+}
+
+.stages__note {
+  max-width: 44ch;
+  margin-top: 2.5rem;
+  font-size: var(--step-1);
+  font-variation-settings: "wdth" 105;
+  font-weight: 600;
+  line-height: 1.35;
 }
 
 /* Démarche : comment nous travaillons */
@@ -366,7 +262,7 @@
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 0 1.5rem;
-  margin: 0 0 clamp(3rem, 6vw, 4.5rem);
+  margin: 0;
   padding: 0;
   list-style: none;
   counter-reset: step;
@@ -398,155 +294,6 @@
   margin: 0;
   font-size: 0.95rem;
   color: var(--color-ink-muted);
-}
-
-/* Options : un tableau où chaque option inclut la précédente */
-.options-head {
-  margin-bottom: 1.5rem;
-}
-
-.options-head h3 {
-  margin-bottom: 0.5rem;
-  font-size: var(--step-2);
-  font-variation-settings: "wdth" var(--wdth-wide);
-  font-weight: 800;
-  letter-spacing: -0.02em;
-}
-
-.options-head p {
-  margin: 0;
-  color: var(--color-ink-muted);
-}
-
-.options-table-wrap {
-  overflow-x: auto;
-}
-
-.options-table {
-  width: 100%;
-  min-width: 40rem;
-  border-collapse: collapse;
-  font-size: 0.95rem;
-}
-
-.options-table caption {
-  text-align: left;
-  font-size: var(--step--1);
-  color: var(--color-ink-muted);
-  caption-side: bottom;
-  padding-top: 1rem;
-}
-
-.options-table th,
-.options-table td {
-  padding: 0.8rem 1rem;
-  border-bottom: var(--rule-soft);
-  text-align: left;
-  vertical-align: top;
-}
-
-.options-table thead th {
-  border-bottom: var(--rule-strong);
-  vertical-align: bottom;
-}
-
-.options-table thead th:first-child {
-  width: 34%;
-}
-
-/* Colonnes d'options : centrées sur leurs pastilles */
-.options-table thead th + th,
-.options-table tfoot td {
-  text-align: center;
-}
-
-.option-head__name {
-  display: block;
-  margin-bottom: 0.3rem;
-  font-size: var(--step-2);
-  font-variation-settings: "wdth" var(--wdth-wide);
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  line-height: 1;
-}
-
-.option-head__goal {
-  display: block;
-  font-weight: 500;
-  font-size: var(--step--1);
-  color: var(--color-ink-muted);
-}
-
-.options-table tbody th {
-  font-weight: 600;
-}
-
-.options-table tbody th small {
-  display: block;
-  font-weight: 400;
-  font-size: var(--step--1);
-  color: var(--color-ink-muted);
-}
-
-.options-table td {
-  text-align: center;
-}
-
-/* Jalon de décision entre le cadrage et la suite : l'option Décider s'arrête ici */
-.options-table__gate td {
-  padding-block: 0.7rem;
-  border-bottom: var(--rule-strong);
-  background: var(--accent-wash);
-  text-align: left;
-  font-size: var(--step--1);
-}
-
-.options-table__gate b {
-  margin-right: 0.6rem;
-  font-variation-settings: "wdth" 110;
-  font-weight: 900;
-}
-
-.options-table__nogo {
-  color: var(--color-eosin);
-}
-
-/* Pastille pleine = inclus, cercle vide = non inclus */
-.included,
-.excluded {
-  display: inline-block;
-  width: 0.9rem;
-  height: 0.9rem;
-  border-radius: 50%;
-  vertical-align: middle;
-}
-
-.included {
-  background: var(--color-ink);
-}
-
-.excluded {
-  border: 1.5px solid var(--color-rule);
-}
-
-.options-table tfoot th,
-.options-table tfoot td {
-  border-bottom: 0;
-  padding-top: 1.25rem;
-  font-size: var(--step--1);
-}
-
-.options-table tfoot td {
-  font-weight: 600;
-}
-
-.options-note {
-  max-width: 44ch;
-  margin-top: 2.25rem;
-  font-size: var(--step-1);
-  font-variation-settings: "wdth" 105;
-  font-weight: 600;
-  line-height: 1.35;
 }
 
 /* Pourquoi moi */
@@ -640,118 +387,64 @@
   color: var(--color-glass);
 }
 
-/* Compléments */
-.extras {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
-  gap: clamp(1.5rem, 4vw, 3rem);
-  align-items: start;
-}
-
-.extras__title {
-  margin: 0 0 0.6rem;
-}
-
-.extras__list {
-  margin: 0 0 2rem;
-  padding-left: 1.2rem;
-}
-
-.extras__list li {
-  padding: 0.25rem 0;
-}
-
-.screenshot {
-  margin: 0;
-}
-
-.screenshot img {
-  border: var(--rule-soft);
-  border-radius: 4px;
-  box-shadow: 0 30px 60px -30px rgba(29, 26, 69, 0.35);
-}
-
-.screenshot figcaption {
-  margin-top: 0.9rem;
-  font-size: var(--step--1);
-  color: var(--color-ink-muted);
-}
-
-/* Questions fréquentes */
-.faq {
-  border-top: var(--rule-strong);
-}
-
-.faq__item {
-  border-bottom: var(--rule-soft);
-  interpolate-size: allow-keywords;
-}
-
-.faq__item summary {
-  display: flex;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: 1.1rem 0;
-  font-weight: 700;
-  cursor: pointer;
-  list-style: none;
-}
-
-.faq__item summary::-webkit-details-marker {
-  display: none;
-}
-
-/* Le signe + pivote en × à l'ouverture */
-.faq__item summary::after {
-  content: "+";
-  flex: none;
-  font-size: 1.4rem;
-  font-weight: 400;
-  line-height: 1;
-  transition: transform 0.25s var(--ease-out);
-}
-
-.faq__item[open] summary::after {
-  transform: rotate(45deg);
-}
-
-.faq__item::details-content {
-  height: 0;
-  overflow: clip;
-  transition: height 0.3s var(--ease-out), content-visibility 0.3s allow-discrete;
-}
-
-.faq__item[open]::details-content {
-  height: auto;
-}
-
-.faq__item p {
-  margin: 0 0 1.25rem;
-  color: var(--color-ink-muted);
-}
-
 @media (max-width: 1100px) {
   .process {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1.5rem;
   }
-}
 
-@media (max-width: 960px) {
-  .values,
-  .role,
-  .readiness,
-  .extras,
-  .reasons {
+  .values {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .reasons {
-    gap: 1.5rem;
+  /* Les étapes se lisent de haut en bas, la ligne passe à gauche */
+  .stages {
+    grid-template-columns: minmax(0, 1fr);
   }
 
-  .verdict {
-    position: static;
+  .stage {
+    display: flex;
+    flex-direction: column;
+    grid-row: auto;
+    padding: 0 0 2rem 2.25rem;
+  }
+
+  .stage:last-child {
+    padding-bottom: 0;
+  }
+
+  .stage::before {
+    top: 0.5rem;
+    bottom: -0.5rem;
+    left: calc(0.4rem - 1px);
+    right: auto;
+    width: 2px;
+    height: auto;
+  }
+
+  .stage:nth-last-child(2)::before {
+    background: repeating-linear-gradient(180deg, var(--color-ink-muted) 0 6px, transparent 6px 12px);
+  }
+
+  .stage::after {
+    top: 0.25rem;
+  }
+
+  /* Le jalon se pose à droite de la ligne, entre Décider et Concevoir */
+  .stage__gate {
+    top: auto;
+    right: auto;
+    bottom: 0.35rem;
+    left: 2.25rem;
+    transform: none;
+  }
+
+}
+
+@media (max-width: 960px) {
+  .reasons {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
   }
 
   .mission {
@@ -774,13 +467,5 @@
 @media (max-width: 600px) {
   .process {
     grid-template-columns: minmax(0, 1fr);
-  }
-
-  .options-table {
-    min-width: 32rem;
-  }
-
-  .option-head__name {
-    font-size: var(--step-1);
   }
 }

@@ -17,7 +17,8 @@
 }
 
 ::view-transition-group(door-consulting),
-::view-transition-group(door-research) {
+::view-transition-group(door-research),
+::view-transition-group(door-formation) {
   animation-duration: 0.55s;
   animation-timing-function: var(--ease-out);
 }

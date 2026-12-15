@@ -1,7 +1,8 @@
 /*
  * Design tokens.
- * Palette tirée de la coloration H&E (hématoxyline-éosine) :
- *   hématoxyline = encre, conseil, GO ; éosine = recherche, NO GO ; verre de lame = fond.
+ * Palette tirée de la coloration HES (hématoxyline-éosine-safran) :
+ *   hématoxyline = encre, conseil, GO ; éosine = recherche, NO GO ; safran = formation ;
+ *   verre de lame = fond.
  * Typographie : une seule famille (Archivo), la largeur variable sert de hiérarchie.
  */
 :root {
@@ -14,6 +15,10 @@
   --color-eosin-deep: #9E2B55;
   --color-eosin-wash: #F7E1E9;
   --color-hema-wash: #E4E4F3;
+  /* Safran : #B07015 pour les grands textes et les aplats, la variante foncée pour le texte courant */
+  --color-saffron: #B07015;
+  --color-saffron-deep: #8C5A0C;
+  --color-saffron-wash: #F5EAD6;
   --color-rule: #D6D6E4;
 
   /* Couleur de la rubrique courante (surchargée par [data-section]) */
@@ -62,4 +67,9 @@
 [data-section="research"] {
   --accent: var(--color-eosin);
   --accent-wash: var(--color-eosin-wash);
+}
+
+[data-section="formation"] {
+  --accent: var(--color-saffron);
+  --accent-wash: var(--color-saffron-wash);
 }
