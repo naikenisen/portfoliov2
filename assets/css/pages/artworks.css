@@ -298,35 +298,36 @@
   flex-direction: row-reverse;
 }
 
-/* Apparition au défilement : la toile se dévoile de bas en haut, comme un drap qu'on retire */
-.js-motion [data-gallery] .work__frame {
+/* Apparition au défilement : la toile se dévoile de bas en haut, comme un drap qu'on retire.
+   Armée seulement par gallery.js (classe is-armed) : sans script, les toiles restent visibles. */
+.js-motion [data-gallery].is-armed .work__frame {
   clip-path: inset(100% 0 0 0);
   transition: clip-path 1.3s var(--ease-out);
 }
 
-.js-motion [data-gallery] .work__frame img {
+.js-motion [data-gallery].is-armed .work__frame img {
   transform: scale(1.18);
 }
 
-.js-motion [data-gallery] .work__caption {
+.js-motion [data-gallery].is-armed .work__caption {
   opacity: 0;
   transform: translateY(24px);
   transition: opacity 0.9s var(--ease-out) 0.35s, transform 0.9s var(--ease-out) 0.35s;
 }
 
-.js-motion [data-gallery] .work.is-visible .work__frame {
+.js-motion [data-gallery].is-armed .work.is-visible .work__frame {
   clip-path: inset(0 0 0 0);
 }
 
-.js-motion [data-gallery] .work.is-visible .work__frame img {
+.js-motion [data-gallery].is-armed .work.is-visible .work__frame img {
   transform: scale(1);
 }
 
-.js-motion [data-gallery] .work.is-visible .work__frame:hover img {
+.js-motion [data-gallery].is-armed .work.is-visible .work__frame:hover img {
   transform: scale(1.025);
 }
 
-.js-motion [data-gallery] .work.is-visible .work__caption {
+.js-motion [data-gallery].is-armed .work.is-visible .work__caption {
   opacity: 1;
   transform: none;
 }
@@ -336,12 +337,12 @@
     animation: none;
   }
 
-  .js-motion [data-gallery] .work__frame {
+  .js-motion [data-gallery].is-armed .work__frame {
     clip-path: none;
   }
 
-  .js-motion [data-gallery] .work__frame img,
-  .js-motion [data-gallery] .work__caption {
+  .js-motion [data-gallery].is-armed .work__frame img,
+  .js-motion [data-gallery].is-armed .work__caption {
     opacity: 1;
     transform: none;
   }

@@ -10,10 +10,8 @@ export function initGallery(gallery) {
 }
 
 function revealOnScroll(works) {
-  if (!('IntersectionObserver' in window)) {
-    works.forEach((work) => work.classList.add('is-visible'));
-    return;
-  }
+  if (!('IntersectionObserver' in window)) return;
+  works[0]?.closest('[data-gallery]')?.classList.add('is-armed');
 
   const observer = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
