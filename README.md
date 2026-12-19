@@ -20,6 +20,7 @@ index.html                     Accueil : identité, accès au conseil, à la for
 consulting/index.html          isennaiken.fr/consulting : offre de conseil
 formation/index.html           isennaiken.fr/formation : formations et sensibilisations
 research/index.html            isennaiken.fr/research : publications et recherche
+artworks/index.html            isennaiken.fr/artworks : peintures (hors navigation, lien discret en pied de page)
 assets/
   img/                         Photos et captures (optimisées pour le web)
   css/
@@ -33,17 +34,19 @@ assets/
     pages/consulting.css       Styles propres à la page Conseil
     pages/formation.css        Styles propres à la page Formation
     pages/research.css         Styles propres à la page Recherche
+    pages/artworks.css         Styles propres à la page Peintures (salle sombre)
   js/
     motion-flag.js             Chargé dans <head> : active les animations avant le premier rendu
     main.js                    Point d'entrée : initialise les modules présents sur la page
     navigation.js              Barre de lecture et sommaire qui suit la section en cours
     list-filter.js             Filtre des publications par type
+    gallery.js                 Peintures : apparition au défilement et visionneuse plein écran
 documents/                     Sources privées (CV, présentation) : ignoré par git
 ```
 
 Chaque page charge `main.css` puis sa feuille dans `pages/`. L'en-tête et le pied de page sont
-répétés dans les quatre fichiers HTML (site statique sans étape de build) : une modification
-de navigation se fait dans les quatre.
+répétés dans les cinq fichiers HTML (site statique sans étape de build) : une modification
+de navigation se fait dans les cinq.
 
 ## Conventions
 
@@ -66,6 +69,11 @@ de navigation se fait dans les quatre.
   la variante fixe la couleur selon le public (`slide--all` safran, `slide--leaders` encre,
   `slide--academic` éosine). Ajouter aussi le module au catalogue JSON-LD de la page et mettre
   à jour le compteur de l'accueil.
+
+- **Ajouter une peinture** (`artworks/index.html`) : exporter l'image dans `assets/img/artworks/`
+  (`peinture-NN.jpg` en 1400 px et `peinture-NN-760.jpg` en 760 px), puis copier un `<li class="work">`
+  en alternant `work--left` et `work--right`, et mettre à jour le compteur de l'ouverture.
+  Les originaux en pleine résolution sont gardés dans `documents/artworks-originaux/`.
 
 ## Publier
 

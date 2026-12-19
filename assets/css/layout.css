@@ -313,6 +313,27 @@
   gap: 1rem;
 }
 
+/* Lien discret vers la page Peintures, à part des rubriques principales */
+.site-footer__art {
+  text-decoration: none;
+  opacity: 0.7;
+  transition: opacity 0.2s;
+}
+
+.site-footer__art::before {
+  content: "";
+  display: inline-block;
+  width: 0.9rem;
+  height: 1px;
+  margin-right: 0.45rem;
+  vertical-align: 0.3em;
+  background: currentColor;
+}
+
+.site-footer__art:hover {
+  opacity: 1;
+}
+
 @media (max-width: 960px) {
   .page-hero__grid,
   .section-head,
