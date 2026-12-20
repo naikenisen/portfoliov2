@@ -39,12 +39,10 @@ function initLightbox(works, dialog) {
     image.src = source.dataset.full || source.currentSrc || source.src;
     image.alt = source.alt;
     const number = work.querySelector('.work__number')?.textContent ?? '';
-    const title = work.querySelector('.work__title')?.textContent ?? '';
-    const meta = work.querySelector('.work__meta')?.textContent ?? '';
     caption.innerHTML = '';
     const strong = document.createElement('b');
     strong.textContent = `N° ${number}`;
-    caption.append(strong, `${title} · ${meta}`);
+    caption.append(strong);
   };
 
   works.forEach((work, index) => {

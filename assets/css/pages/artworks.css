@@ -262,34 +262,6 @@
   -webkit-text-stroke-color: var(--art-eosin);
 }
 
-.work__title {
-  font-size: var(--step-2);
-  font-variation-settings: "wdth" 118;
-  font-weight: 800;
-  line-height: 1.05;
-  letter-spacing: -0.02em;
-}
-
-.work__meta {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-  font-size: var(--step--1);
-  letter-spacing: 0.06em;
-  color: var(--art-muted);
-}
-
-.work__meta::before {
-  content: "";
-  width: 1.25rem;
-  height: 2px;
-  background: var(--color-eosin);
-}
-
-.work--right .work__meta {
-  flex-direction: row-reverse;
-}
-
 /* Apparition au défilement : la toile se dévoile de bas en haut, comme un drap qu'on retire.
    Armée seulement par gallery.js (classe is-armed) : sans script, les toiles restent visibles. */
 .js-motion [data-gallery].is-armed .work__frame {
@@ -489,24 +461,16 @@
     padding-inline: 0;
   }
 
-  /* Sur mobile, le numéro passe à côté du titre, sous la toile */
+  /* Sur mobile, le numéro passe sous la toile, aligné à gauche */
   .work__caption,
   .work--right .work__caption {
-    grid-template-columns: auto minmax(0, 1fr);
-    align-items: end;
-    gap: 0.2rem 1rem;
     text-align: left;
     justify-items: start;
   }
 
   .work__number {
-    grid-row: span 2;
     margin: 0;
     font-size: 4.5rem;
-  }
-
-  .work--right .work__meta {
-    flex-direction: row;
   }
 
   .lightbox__img {
