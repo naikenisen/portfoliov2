@@ -219,6 +219,17 @@
   stroke-width: 1.5;
 }
 
+.map__glass--virtual {
+  stroke: var(--color-ink-muted);
+  stroke-dasharray: 4 3;
+}
+
+.map__gan {
+  fill: none;
+  stroke: var(--color-ink-muted);
+  stroke-width: 1.5;
+}
+
 .map__frost {
   fill: var(--color-rule);
 }
